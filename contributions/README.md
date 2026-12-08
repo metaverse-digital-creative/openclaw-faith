@@ -55,3 +55,16 @@ python -m contributions.generate_widgets --check
 ```
 
 Include generated assets with the reviewed PR. CI validates them and Pages build publishes copies; no auto-commit. Stats are snapshots, not a live README API. Do not expose private data in SVGs.
+
+## Authenticated award evidence (v1)
+
+The offline calculator checks ledger structure only. The read-only GitHub identity gate verifies each award **and reversal** before CI publishes its proposed XP preview. Every event must reference a real comment on its original merged PR, or an APPROVED GitHub review for that PR's head. Its GitHub API response must match the reference, PR, numeric ID, author login and non-bot account type. The reviewer must not be the credited account (numeric ID or login), and must have a GitHub author association of OWNER, MEMBER or COLLABORATOR. Association describes GitHub's returned relationship, not proof of a human or current authorization. The reviewer posts an explicit event-specific attestation with exactly the following body format (no surrounding text):
+
+```text
+openclaw-faith-ledger-approval-v1
+<canonical JSON>
+```
+
+Produce the canonical JSON with `approval_body(event, original)` from `contributions/github_identity.py` (import with PYTHONPATH=contributions). It contains all event fields except review_ref, plus source_pr and credited_user_id. For an award, original is the award itself; for a reversal it is the original award. This binds the event ID, outcome, category, policy, points, credited account, consent assertion, reason and reviewer to the actual attestation. The reviewer must independently inspect those claims before posting it; a separate evidence report may be linked in the PR discussion. Populate review_ref after GitHub returns its comment/review URL. A generic approval, a mismatched or nonexistent reference, a stale/dismissed review, or an API failure fails the gate. Edited or deleted evidence can block future checks; resolve transparently with a separately reviewed migration rather than bypassing validation.
+
+Machine verification does not establish genuine consent, human reviewer independence, the quality of the outcome, or final maintainer approval. Those remain mandatory human governance gates. A reviewed ledger PR and explicit maintainer decision are required before publication. No automatic issuance or approval. Rank opt-in remains human-attested. The main branch's protection/ruleset must be configured separately; CI code in a contributor branch is not itself a tamper-proof security boundary.
