@@ -44,3 +44,7 @@ WGS84 temple coordinates and local Python Haversine distance/nearby search. See 
 ## Community review
 
 Anyone can contribute via an issue or PR. The required sequence is submission → CI → independent AI-assisted evidence review → human maintainer decision → merge. See [contribution rules](CONTRIBUTING.md) and [review protocol](docs/review-protocol.md).
+
+## Generated temple guides
+
+[Browse all temples in three languages](guides/README.md). Edit JSON, then run `python3 scripts/generate_guides.py`. CI rejects missing, stale or unexpected guide Markdown using `python3 scripts/generate_guides.py --check`. No CI auto-commit; submit generated files with data changes. See [guide generation](docs/guide-generation.md).
