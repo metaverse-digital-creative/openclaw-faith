@@ -42,7 +42,7 @@ class SiteTests(unittest.TestCase):
                 self.assertFalse(href.startswith(("/", "http", "javascript:")))
                 self.assertIn(posixpath.normpath(posixpath.join(posixpath.dirname(path),href)), self.files)
     def test_no_raw_evidence_or_drive_urls(self):
-        self.assertTrue(all(p.endswith((".html",".css")) or p in {"widgets/overview-light.svg", "widgets/overview-dark.svg", "widgets/rankings-light.svg", "widgets/rankings-dark.svg"} or p==".nojekyll" for p in self.files))
+        self.assertTrue(all(p.endswith((".html",".css")) or p in {"widgets/overview-light.svg", "widgets/overview-dark.svg", "widgets/rankings-light.svg", "widgets/rankings-dark.svg"} or p in {"world/explorer/explorer.js", "world/explorer/vendor/three.module.min.js", "world/explorer/vendor/three.core.min.js", "world/explorer/vendor/OrbitControls.js", "world/explorer/vendor/LICENSE.txt"} or p==".nojekyll" for p in self.files))
         self.assertNotIn("drive.google.com", "".join(self.files.values()))
         self.assertNotIn("docs.google.com", "".join(self.files.values()))
     def test_community_widgets(self):

@@ -1,0 +1,23 @@
+<link rel="stylesheet" href="explorer.css">
+<section class="explorer">
+<p class="world-kicker">RAW DATA WORLD / 三維資料探索</p>
+<h1>Explore the evidence.</h1>
+<p>現有文化資料直接生成空間與關聯。候選資料並非查證結果；圖形為示意，不代表真實建築、地界、參拜順序或到訪紀錄。</p>
+<div class="world-controls">
+<button id="geo-mode" type="button" aria-pressed="true">地理 Geography</button>
+<button id="graph-mode" type="button" aria-pressed="false">關聯 Knowledge</button>
+<button id="reset-camera" type="button">重設視角</button>
+<button id="reload-world" type="button">重新載入快照</button>
+</div>
+<p id="world-status" role="status">準備 3D。若不支援 WebGL，可展開下方原始資料。</p>
+<div class="world-layout"><div id="world-canvas" aria-label="三維資料圖" role="img"></div>
+<aside class="world-info"><label for="node-select">選擇資料節點</label><select id="node-select"></select>
+<h2 id="node-name">選擇一個節點</h2><p id="node-meta"></p><pre id="node-json"></pre><p><a id="node-source" href="https://github.com/metaverse-digital-creative/openclaw-faith/tree/main/data">查看 GitHub 原始資料</a></p><div id="node-links"></div></aside></div>
+<p>操作：拖曳旋轉、捲動或雙指縮放，點擊物件或使用選單查看 JSON。地理模式 X 向東、Z 向南，近似公尺投影；方塊與顏色只表示紀錄及狀態。關聯模式為抽象排列。</p>
+<h2>尚無座標 / 不在本區</h2><ul id="unlocated"></ul>
+<details><summary>全部可公開的資料欄位（無 WebGL 也可閱讀）</summary><div class="world-fallback"><!--FALLBACK--></div></details>
+<p id="provenance"></p>
+<script type="application/json" id="world-data"><!--STATE--></script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="explorer.js"></script>
+</section>
