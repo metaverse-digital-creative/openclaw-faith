@@ -1,1 +1,282 @@
-[]
+[
+  {
+    "id": "mile-fo",
+    "name": "彌勒佛",
+    "intro": null,
+    "tradition": "佛教",
+    "status": "proposed",
+    "sources": [
+      "https://mzzjw.beijing.gov.cn/bjmz/201912/t20191215_1235552.html"
+    ],
+    "evidence_ids": [],
+    "reviewer": null,
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Maitreya",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        },
+        "ja": {
+          "text": "弥勒仏",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        }
+      }
+    }
+  },
+  {
+    "id": "shijiamouni-fo",
+    "name": "釋迦牟尼佛",
+    "intro": null,
+    "tradition": "佛教",
+    "status": "proposed",
+    "sources": [
+      "https://mzzjw.beijing.gov.cn/bjmz/201912/t20191215_1235552.html"
+    ],
+    "evidence_ids": [],
+    "reviewer": null,
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Shakyamuni Buddha",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        },
+        "ja": {
+          "text": "釈迦牟尼仏",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        }
+      }
+    }
+  },
+  {
+    "id": "randeng-fo",
+    "name": "燃燈佛",
+    "intro": null,
+    "tradition": "佛教",
+    "status": "proposed",
+    "sources": [
+      "https://mzzjw.beijing.gov.cn/bjmz/201912/t20191215_1235552.html"
+    ],
+    "evidence_ids": [],
+    "reviewer": null,
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Dipankara Buddha",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        },
+        "ja": {
+          "text": "燃灯仏",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        }
+      }
+    }
+  },
+  {
+    "id": "wuliangshou-fo",
+    "name": "無量壽佛",
+    "intro": null,
+    "tradition": "佛教",
+    "status": "proposed",
+    "sources": [
+      "https://mzzjw.beijing.gov.cn/bjmz/201912/t20191215_1235552.html"
+    ],
+    "evidence_ids": [],
+    "reviewer": null,
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Amitayus",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        },
+        "ja": {
+          "text": "無量寿仏",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        }
+      }
+    }
+  },
+  {
+    "id": "yaoshi-fo",
+    "name": "藥師佛",
+    "intro": null,
+    "tradition": "佛教",
+    "status": "proposed",
+    "sources": [
+      "https://mzzjw.beijing.gov.cn/bjmz/201912/t20191215_1235552.html"
+    ],
+    "evidence_ids": [],
+    "reviewer": null,
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Medicine Buddha",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        },
+        "ja": {
+          "text": "薬師如来",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        }
+      }
+    }
+  },
+  {
+    "id": "shihou-fo",
+    "name": "獅吼佛",
+    "intro": null,
+    "tradition": "佛教",
+    "status": "proposed",
+    "sources": [
+      "https://mzzjw.beijing.gov.cn/bjmz/201912/t20191215_1235552.html"
+    ],
+    "evidence_ids": [],
+    "reviewer": null,
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Lion's Roar Buddha",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        },
+        "ja": {
+          "text": "獅子吼仏",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        }
+      }
+    }
+  },
+  {
+    "id": "zongkaba-dashi",
+    "name": "宗喀巴大師",
+    "intro": null,
+    "tradition": "佛教",
+    "status": "proposed",
+    "sources": [
+      "https://mzzjw.beijing.gov.cn/bjmz/201912/t20191215_1235552.html"
+    ],
+    "evidence_ids": [],
+    "reviewer": null,
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Tsongkhapa",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        },
+        "ja": {
+          "text": "ツォンカパ",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        }
+      }
+    }
+  },
+  {
+    "id": "shilun-jingang",
+    "name": "時輪金剛",
+    "intro": null,
+    "tradition": "佛教",
+    "status": "proposed",
+    "sources": [
+      "https://www.yonghegong.cn/node_7249368.htm"
+    ],
+    "evidence_ids": [],
+    "reviewer": null,
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Kalachakra",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        },
+        "ja": {
+          "text": "時輪金剛",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        }
+      }
+    }
+  },
+  {
+    "id": "sida-tianwang",
+    "name": "四大天王",
+    "intro": null,
+    "tradition": "佛教",
+    "status": "proposed",
+    "sources": [
+      "https://mzzjw.beijing.gov.cn/bjmz/201912/t20191215_1235552.html"
+    ],
+    "evidence_ids": [],
+    "reviewer": null,
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Four Heavenly Kings",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        },
+        "ja": {
+          "text": "四天王",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        }
+      }
+    }
+  },
+  {
+    "id": "weituo",
+    "name": "韋馱",
+    "intro": null,
+    "tradition": "佛教",
+    "status": "proposed",
+    "sources": [
+      "https://mzzjw.beijing.gov.cn/bjmz/201912/t20191215_1235552.html"
+    ],
+    "evidence_ids": [],
+    "reviewer": null,
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Skanda (Weituo)",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        },
+        "ja": {
+          "text": "韋駄天",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        }
+      }
+    }
+  }
+]

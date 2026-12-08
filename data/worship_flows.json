@@ -1,1 +1,210 @@
-[]
+[
+  {
+    "id": "china-beijing_yonghe-gong-central-axis",
+    "temple_id": "china-beijing_yonghe-gong",
+    "name": "中軸線文化探索（候選參拜動線）",
+    "status": "proposed",
+    "sources": [
+      "https://mzzjw.beijing.gov.cn/bjmz/201912/t20191215_1235552.html",
+      "https://www.beijing.gov.cn/renwen/rwzyd/qxdw/shsherhgdlk/yhg/202309/t20230919_3262461.html",
+      "https://www.yonghegong.cn/2016-12/26/content_39984666.htm"
+    ],
+    "evidence_ids": [],
+    "reviewer": null,
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Central-axis cultural exploration (proposed route)",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        },
+        "ja": {
+          "text": "中軸線の文化探索（参拝順序案）",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        }
+      }
+    },
+    "steps": [
+      {
+        "order": 1,
+        "hall_id": null,
+        "enshrinement_ids": [],
+        "incense_burner_ids": [],
+        "instruction": "昭泰門：由南側入口開始，實際入場安排依當日公告。",
+        "translations": {
+          "instruction": {
+            "en": {
+              "text": "Zhaotai Gate: begin at the southern entrance; follow current entry notices.",
+              "status": "proposed",
+              "reviewer": null,
+              "method": "AI draft; human review pending"
+            },
+            "ja": {
+              "text": "昭泰門：南側入口から開始。当日の入場案内に従う。",
+              "status": "proposed",
+              "reviewer": null,
+              "method": "AI draft; human review pending"
+            }
+          }
+        }
+      },
+      {
+        "order": 2,
+        "hall_id": "china-beijing_yonghe-gong-yonghe-men-dian",
+        "enshrinement_ids": [
+          "china-beijing_yonghe-gong-yonghe-men-dian-mile-fo",
+          "china-beijing_yonghe-gong-yonghe-men-dian-sida-tianwang",
+          "china-beijing_yonghe-gong-yonghe-men-dian-weituo"
+        ],
+        "incense_burner_ids": [],
+        "instruction": "雍和門殿：認識彌勒佛、四大天王及韋馱。",
+        "translations": {
+          "instruction": {
+            "en": {
+              "text": "Yonghe Gate Hall: learn about Maitreya, the Four Heavenly Kings and Weituo.",
+              "status": "proposed",
+              "reviewer": null,
+              "method": "AI draft; human review pending"
+            },
+            "ja": {
+              "text": "雍和門殿：弥勒仏、四天王、韋駄天について学ぶ。",
+              "status": "proposed",
+              "reviewer": null,
+              "method": "AI draft; human review pending"
+            }
+          }
+        }
+      },
+      {
+        "order": 3,
+        "hall_id": "china-beijing_yonghe-gong-yonghe-gong-dian",
+        "enshrinement_ids": [
+          "china-beijing_yonghe-gong-yonghe-gong-dian-shijiamouni-fo",
+          "china-beijing_yonghe-gong-yonghe-gong-dian-randeng-fo",
+          "china-beijing_yonghe-gong-yonghe-gong-dian-mile-fo"
+        ],
+        "incense_burner_ids": [],
+        "instruction": "雍和宮殿：認識過去、現在、未來三世佛。",
+        "translations": {
+          "instruction": {
+            "en": {
+              "text": "Yonghe Palace Hall: learn about the Buddhas of past, present and future.",
+              "status": "proposed",
+              "reviewer": null,
+              "method": "AI draft; human review pending"
+            },
+            "ja": {
+              "text": "雍和宮殿：過去・現在・未来の三世仏について学ぶ。",
+              "status": "proposed",
+              "reviewer": null,
+              "method": "AI draft; human review pending"
+            }
+          }
+        }
+      },
+      {
+        "order": 4,
+        "hall_id": "china-beijing_yonghe-gong-yongyou-dian",
+        "enshrinement_ids": [
+          "china-beijing_yonghe-gong-yongyou-dian-wuliangshou-fo",
+          "china-beijing_yonghe-gong-yongyou-dian-yaoshi-fo",
+          "china-beijing_yonghe-gong-yongyou-dian-shihou-fo"
+        ],
+        "incense_burner_ids": [],
+        "instruction": "永佑殿：認識無量壽佛、藥師佛與獅吼佛。",
+        "translations": {
+          "instruction": {
+            "en": {
+              "text": "Yongyou Hall: learn about Amitayus, Medicine Buddha and Lion's Roar Buddha.",
+              "status": "proposed",
+              "reviewer": null,
+              "method": "AI draft; human review pending"
+            },
+            "ja": {
+              "text": "永佑殿：無量寿仏、薬師如来、獅子吼仏について学ぶ。",
+              "status": "proposed",
+              "reviewer": null,
+              "method": "AI draft; human review pending"
+            }
+          }
+        }
+      },
+      {
+        "order": 5,
+        "hall_id": "china-beijing_yonghe-gong-falun-dian",
+        "enshrinement_ids": [
+          "china-beijing_yonghe-gong-falun-dian-zongkaba-dashi"
+        ],
+        "incense_burner_ids": [],
+        "instruction": "法輪殿：認識宗喀巴大師。",
+        "translations": {
+          "instruction": {
+            "en": {
+              "text": "Falun Hall: learn about Tsongkhapa.",
+              "status": "proposed",
+              "reviewer": null,
+              "method": "AI draft; human review pending"
+            },
+            "ja": {
+              "text": "法輪殿：ツォンカパについて学ぶ。",
+              "status": "proposed",
+              "reviewer": null,
+              "method": "AI draft; human review pending"
+            }
+          }
+        }
+      },
+      {
+        "order": 6,
+        "hall_id": "china-beijing_yonghe-gong-wanfu-ge",
+        "enshrinement_ids": [
+          "china-beijing_yonghe-gong-wanfu-ge-mile-fo"
+        ],
+        "incense_burner_ids": [],
+        "instruction": "萬福閣：認識白檀木彌勒大佛。",
+        "translations": {
+          "instruction": {
+            "en": {
+              "text": "Wanfu Pavilion: learn about the sandalwood Maitreya statue.",
+              "status": "proposed",
+              "reviewer": null,
+              "method": "AI draft; human review pending"
+            },
+            "ja": {
+              "text": "万福閣：白檀の弥勒大仏について学ぶ。",
+              "status": "proposed",
+              "reviewer": null,
+              "method": "AI draft; human review pending"
+            }
+          }
+        }
+      },
+      {
+        "order": 7,
+        "hall_id": "china-beijing_yonghe-gong-suicheng-dian",
+        "enshrinement_ids": [],
+        "incense_burner_ids": [],
+        "instruction": "綏成殿：主軸北端，開放及離場方向依當日安排。",
+        "translations": {
+          "instruction": {
+            "en": {
+              "text": "Suicheng Hall: northern end of the axis; follow current access and exit notices.",
+              "status": "proposed",
+              "reviewer": null,
+              "method": "AI draft; human review pending"
+            },
+            "ja": {
+              "text": "綏成殿：中軸線の北端。当日の公開・退出案内に従う。",
+              "status": "proposed",
+              "reviewer": null,
+              "method": "AI draft; human review pending"
+            }
+          }
+        }
+      }
+    ]
+  }
+]

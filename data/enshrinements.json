@@ -1,1 +1,158 @@
-[]
+[
+  {
+    "id": "china-beijing_yonghe-gong-yonghe-men-dian-mile-fo",
+    "temple_id": "china-beijing_yonghe-gong",
+    "hall_id": "china-beijing_yonghe-gong-yonghe-men-dian",
+    "deity_id": "mile-fo",
+    "role": "中央",
+    "status": "proposed",
+    "sources": [
+      "https://mzzjw.beijing.gov.cn/bjmz/201912/t20191215_1235552.html"
+    ],
+    "evidence_ids": [],
+    "reviewer": null
+  },
+  {
+    "id": "china-beijing_yonghe-gong-yonghe-men-dian-sida-tianwang",
+    "temple_id": "china-beijing_yonghe-gong",
+    "hall_id": "china-beijing_yonghe-gong-yonghe-men-dian",
+    "deity_id": "sida-tianwang",
+    "role": "兩側",
+    "status": "proposed",
+    "sources": [
+      "https://mzzjw.beijing.gov.cn/bjmz/201912/t20191215_1235552.html"
+    ],
+    "evidence_ids": [],
+    "reviewer": null
+  },
+  {
+    "id": "china-beijing_yonghe-gong-yonghe-men-dian-weituo",
+    "temple_id": "china-beijing_yonghe-gong",
+    "hall_id": "china-beijing_yonghe-gong-yonghe-men-dian",
+    "deity_id": "weituo",
+    "role": "彌勒佛像後方",
+    "status": "proposed",
+    "sources": [
+      "https://mzzjw.beijing.gov.cn/bjmz/201912/t20191215_1235552.html"
+    ],
+    "evidence_ids": [],
+    "reviewer": null
+  },
+  {
+    "id": "china-beijing_yonghe-gong-yonghe-gong-dian-shijiamouni-fo",
+    "temple_id": "china-beijing_yonghe-gong",
+    "hall_id": "china-beijing_yonghe-gong-yonghe-gong-dian",
+    "deity_id": "shijiamouni-fo",
+    "role": "現在佛（中央）",
+    "status": "proposed",
+    "sources": [
+      "https://mzzjw.beijing.gov.cn/bjmz/201912/t20191215_1235552.html"
+    ],
+    "evidence_ids": [],
+    "reviewer": null
+  },
+  {
+    "id": "china-beijing_yonghe-gong-yonghe-gong-dian-randeng-fo",
+    "temple_id": "china-beijing_yonghe-gong",
+    "hall_id": "china-beijing_yonghe-gong-yonghe-gong-dian",
+    "deity_id": "randeng-fo",
+    "role": "過去佛",
+    "status": "proposed",
+    "sources": [
+      "https://mzzjw.beijing.gov.cn/bjmz/201912/t20191215_1235552.html"
+    ],
+    "evidence_ids": [],
+    "reviewer": null
+  },
+  {
+    "id": "china-beijing_yonghe-gong-yonghe-gong-dian-mile-fo",
+    "temple_id": "china-beijing_yonghe-gong",
+    "hall_id": "china-beijing_yonghe-gong-yonghe-gong-dian",
+    "deity_id": "mile-fo",
+    "role": "未來佛",
+    "status": "proposed",
+    "sources": [
+      "https://mzzjw.beijing.gov.cn/bjmz/201912/t20191215_1235552.html"
+    ],
+    "evidence_ids": [],
+    "reviewer": null
+  },
+  {
+    "id": "china-beijing_yonghe-gong-yongyou-dian-wuliangshou-fo",
+    "temple_id": "china-beijing_yonghe-gong",
+    "hall_id": "china-beijing_yonghe-gong-yongyou-dian",
+    "deity_id": "wuliangshou-fo",
+    "role": "中央",
+    "status": "proposed",
+    "sources": [
+      "https://mzzjw.beijing.gov.cn/bjmz/201912/t20191215_1235552.html"
+    ],
+    "evidence_ids": [],
+    "reviewer": null
+  },
+  {
+    "id": "china-beijing_yonghe-gong-yongyou-dian-yaoshi-fo",
+    "temple_id": "china-beijing_yonghe-gong",
+    "hall_id": "china-beijing_yonghe-gong-yongyou-dian",
+    "deity_id": "yaoshi-fo",
+    "role": "陪祀",
+    "status": "proposed",
+    "sources": [
+      "https://mzzjw.beijing.gov.cn/bjmz/201912/t20191215_1235552.html"
+    ],
+    "evidence_ids": [],
+    "reviewer": null
+  },
+  {
+    "id": "china-beijing_yonghe-gong-yongyou-dian-shihou-fo",
+    "temple_id": "china-beijing_yonghe-gong",
+    "hall_id": "china-beijing_yonghe-gong-yongyou-dian",
+    "deity_id": "shihou-fo",
+    "role": "陪祀",
+    "status": "proposed",
+    "sources": [
+      "https://mzzjw.beijing.gov.cn/bjmz/201912/t20191215_1235552.html"
+    ],
+    "evidence_ids": [],
+    "reviewer": null
+  },
+  {
+    "id": "china-beijing_yonghe-gong-falun-dian-zongkaba-dashi",
+    "temple_id": "china-beijing_yonghe-gong",
+    "hall_id": "china-beijing_yonghe-gong-falun-dian",
+    "deity_id": "zongkaba-dashi",
+    "role": "中央",
+    "status": "proposed",
+    "sources": [
+      "https://mzzjw.beijing.gov.cn/bjmz/201912/t20191215_1235552.html"
+    ],
+    "evidence_ids": [],
+    "reviewer": null
+  },
+  {
+    "id": "china-beijing_yonghe-gong-wanfu-ge-mile-fo",
+    "temple_id": "china-beijing_yonghe-gong",
+    "hall_id": "china-beijing_yonghe-gong-wanfu-ge",
+    "deity_id": "mile-fo",
+    "role": "白檀木大佛",
+    "status": "proposed",
+    "sources": [
+      "https://mzzjw.beijing.gov.cn/bjmz/201912/t20191215_1235552.html"
+    ],
+    "evidence_ids": [],
+    "reviewer": null
+  },
+  {
+    "id": "china-beijing_yonghe-gong-shilun-dian-zongkaba-dashi",
+    "temple_id": "china-beijing_yonghe-gong",
+    "hall_id": "china-beijing_yonghe-gong-shilun-dian",
+    "deity_id": "zongkaba-dashi",
+    "role": "中央師像",
+    "status": "proposed",
+    "sources": [
+      "https://www.yonghegong.cn/node_7249368.htm"
+    ],
+    "evidence_ids": [],
+    "reviewer": null
+  }
+]
