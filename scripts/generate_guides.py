@@ -4,6 +4,7 @@ import html
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit, parse_qsl
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import faith
@@ -80,13 +81,19 @@ def esc(value):
 
 def source_link(value):
     # Restrict generated hyperlinks; unsafe or malformed values are only text.
-    if faith.citation_url(value) and not any(c.isspace() or c in "<>" or ord(c) < 32 for c in value):
-        return "<" + value + ">"
-    return esc(value)
+    if not faith.citation_url(value) or any(c.isspace() or c in "<>\\\\" or ord(c) < 32 for c in value):
+        return None
+    try:
+        sensitive = re.compile(r"token|secret|password|credential|signature|api[_-]?key|auth|session|access[_-]?key", re.I)
+        if any(sensitive.search(k) for k, _ in parse_qsl(urlsplit(value).query, keep_blank_values=True)):
+            return None
+    except ValueError:
+        return None
+    return "<" + value + ">"
 
 
-def localized_text(row, field, lang):
-    value, actual, status = faith.localized(row, field, lang, include_drafts=True)
+def localized_text(row, field, lang, include_drafts=True):
+    value, actual, status = faith.localized(row, field, lang, include_drafts=include_drafts)
     if value is None:
         return None
     text = esc(value)
@@ -108,41 +115,76 @@ def render_guide(data, temple, lang):
              "- " + L[2] + ": " + (localized_text(temple, "region", lang) or L[11]),
              "- " + L[3] + ": " + (localized_text(temple, "research_topic", lang) or L[11])]
     contact = temple.get("contact") or {}
+    if contact.get("status") not in ("proposed", "verified"):
+        contact = {}
     for field, title in (("address", L[4]), ("phone", L[5]), ("website", L[6])):
         value = contact.get(field)
-        display = (source_link(value) if field == "website" else esc(value)) if value else L[11]
-        if value:
+        display = (source_link(value) if field == "website" else esc(value)) if value else None
+        if display:
             display += " (" + esc(contact.get("status", "proposed")) + ")"
-        lines.append("- " + title + ": " + display)
+        lines.append("- " + title + ": " + (display or L[11]))
     geo = temple.get("geo")
     if geo and geo["status"] != "rejected":
         lines.append("- " + L[7] + ": " + f"{geo['latitude']:.6f}, {geo['longitude']:.6f}" +
                      " (WGS84; " + esc(geo["status"]) + ")")
     else:
         lines.append("- " + L[7] + ": " + L[11])
-    lines += ["", "## " + L[8], "", "- " + L[16] + ": " + esc(temple["source"])]
-    if contact.get("source"):
-        lines.append("- " + esc(contact["source"]))
+    def source_text(value):
+        # Explicit public URL references must pass the same publication guard.
+        if isinstance(value, str) and value.startswith(("http://", "https://")):
+            return source_link(value)
+        return esc(value) if value else None
+
+    lines += ["", "## " + L[8], ""]
+    original_source = source_text(temple["source"])
+    if original_source:
+        lines.append("- " + L[16] + ": " + original_source)
+    contact_source = source_text(contact.get("source"))
+    if contact_source:
+        lines.append("- " + contact_source)
     if geo and geo["status"] != "rejected":
         for url in sorted(set(geo["sources"])):
-            lines.append("- " + source_link(url) + " (" + esc(geo["accessed_date"]) + ")")
+            link = source_link(url)
+            if link:
+                lines.append("- " + link + " (" + esc(geo["accessed_date"]) + ")")
     lines += ["", "## " + L[9], ""]
     halls = sorted((h for h in data["halls"] if h["temple_id"] == ident and h["status"] != "rejected"), key=lambda h: h["id"])
     deities = {d["id"]: d for d in data["deities"] if d["status"] != "rejected"}
     if not halls:
         lines.append(L[11])
+    detail_labels = {"zh-TW": ("樓層", "奉祀角色", "香爐編號"), "en": ("Floor", "Role", "Burner number"), "ja": ("階", "奉祀の位置・役割", "香炉番号")}
+    floor_label, role_label, number_label = detail_labels[lang]
+
+    def provenance(row, indent):
+        for url in sorted(set(row["sources"])):
+            link = source_link(url)
+            if link:
+                lines.append(indent + "- " + L[8] + ": " + link)
+        for media_id in sorted(set(row["evidence_ids"])):
+            lines.append(indent + "- Evidence ID: `" + media_id + "`")
+
     for hall in halls:
         lines.append("- " + localized_text(hall, "name", lang) + " (" + esc(hall["status"]) + ")")
+        if hall["floor"]:
+            lines.append("  - " + floor_label + ": " + esc(hall["floor"]))
+        provenance(hall, "  ")
         for item in sorted(data["enshrinements"], key=lambda e: e["id"]):
             if item["hall_id"] == hall["id"] and item["status"] != "rejected" and item["deity_id"] in deities:
                 deity = deities[item["deity_id"]]
                 lines.append("  - " + localized_text(deity, "name", lang) + " (" + esc(item["status"]) + "; deity: " + esc(deity["status"]) + ")")
+                if item["role"]:
+                    lines.append("    - " + role_label + ": " + esc(item["role"]))
+                provenance(item, "    ")
+                provenance(deity, "    ")
                 intro = localized_text(deity, "intro", lang)
                 if intro:
                     lines.append("    - " + intro)
         for burner in sorted(data["incense_burners"], key=lambda b: b["id"]):
             if burner.get("hall_id") == hall["id"] and burner["status"] != "rejected":
                 lines.append("  - " + localized_text(burner, "name", lang) + " (" + esc(burner["status"]) + ")")
+                if burner["number"]:
+                    lines.append("    - " + number_label + ": " + esc(burner["number"]))
+                provenance(burner, "    ")
     lines += ["", "## " + L[10], ""]
     flows = sorted((w for w in data["worship_flows"] if w["temple_id"] == ident and w["status"] != "rejected"), key=lambda w: w["id"])
     if not flows:
@@ -154,11 +196,13 @@ def render_guide(data, temple, lang):
         # A proposed route remains research evidence, never an actionable published route.
         if flow["status"] == "verified":
             for step in flow["steps"]:
-                lines.append(str(step["order"]) + ". " + localized_text(step, "instruction", lang))
+                lines.append(str(step["order"]) + ". " + localized_text(step, "instruction", lang, include_drafts=False))
         else:
             lines.append(L[15] + " — " + str(len(flow["steps"])) + " steps (research only)")
         for url in sorted(set(flow["sources"])):
-            lines.append("- " + source_link(url))
+            link = source_link(url)
+            if link:
+                lines.append("- " + link)
         for media_id in sorted(set(flow["evidence_ids"])):
             lines.append("- Evidence ID: `" + media_id + "`")
         lines.append("")
