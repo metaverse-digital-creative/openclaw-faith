@@ -40,3 +40,7 @@ Chinese entity identifiers use Hanyu Pinyin, with temple IDs following `{locatio
 ## Geography
 
 WGS84 temple coordinates and local Python Haversine distance/nearby search. See [geography](docs/geography.md) for examples, verification and known gaps.
+
+## Community contributors
+
+[Contributor evidence and research](contributors/README.md) is separate from canonical JSON. Public media links require confirmed rights, privacy review and verified view-only access. Contributor notes are not official temple guidance.
