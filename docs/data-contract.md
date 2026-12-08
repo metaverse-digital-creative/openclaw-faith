@@ -1,4 +1,4 @@
-# Data contract v2
+# Data contract v3
 
 All JSON registries are arrays with unique IDs. Dates use YYYY-MM-DD. IDs consist of lowercase ASCII letters, numbers, hyphens and at most one underscore. Temple IDs must equal `location_slug` + `_` + `name_pinyin`. See [ID specification](id-specification.md).
 
@@ -49,3 +49,7 @@ Existing observations may optionally include `targets`: array of objects with `r
 Temple contact information may contain a `contact` object with address, website, phone, status, source; the initial Ci Feng contact was supplied by a contributor and is explicitly proposed, not independently verified. Preserve the original contact text.
 
 The six new registries start empty. This migration deliberately does not assert the temple's worship route, floors or altar positions from conflicting prior descriptions. A temple-specific flow is distinct from a general deity introduction. Use fieldwork and the temple's official instructions to fill it, allowing different customs at different temples. Do not treat proposed records as visitor instructions.
+
+## Localization
+
+All human-readable fields can carry reviewed translations according to [language specification](i18n.md). IDs, references, original transcriptions, source URLs and evidence are unchanged. Missing translations do not block contributions.

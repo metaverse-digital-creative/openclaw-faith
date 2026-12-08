@@ -103,7 +103,81 @@ def validate(data):
             need(r, isinstance(sources, list) and bool(sources), "independent sources required")
         need(r, "uncertainty" in r and (r["uncertainty"] is None or nonempty(r["uncertainty"])), "invalid uncertainty")
     errors.extend(validate_worship(indices))
+    errors.extend(validate_translations(indices))
     return errors
+
+
+LANGUAGES = ("zh-TW", "en", "ja")
+TRANSLATABLE = {
+    "temples": ("name", "region", "research_topic"),
+    "deities": ("name", "intro", "tradition"),
+    "deity_aliases": ("name",),
+    "halls": ("name",),
+    "enshrinements": ("role",),
+    "incense_burners": ("name",),
+    "worship_flows": ("name",),
+    "visits": ("notes",),
+    "media": ("caption",),
+    "observations": ("text", "uncertainty"),
+}
+
+
+def validate_translations(indices):
+    errors = []
+
+    def check(row, label, allowed):
+        translations = row.get("translations", {})
+        source = row.get("source_language", "zh-TW")
+        if source not in LANGUAGES:
+            errors.append(f"{label}: unsupported source language")
+        if not isinstance(translations, dict):
+            errors.append(f"{label}: translations must be an object")
+            return
+        for field, locales in translations.items():
+            if field not in allowed or not nonempty(row.get(field)):
+                errors.append(f"{label}: unsupported translation field or missing source: {field}")
+            if not isinstance(locales, dict):
+                errors.append(f"{label}: translation locales must be an object")
+                continue
+            for lang, value in locales.items():
+                if lang not in LANGUAGES or lang == source:
+                    errors.append(f"{label}: invalid translation language {lang}")
+                if not isinstance(value, dict):
+                    errors.append(f"{label}: invalid translation record")
+                    continue
+                status = value.get("status")
+                reviewer = value.get("reviewer")
+                if not nonempty(value.get("text")) or not nonempty(value.get("method")):
+                    errors.append(f"{label}: translation needs text and method")
+                if status not in ("proposed", "verified", "rejected"):
+                    errors.append(f"{label}: invalid translation status")
+                if "reviewer" not in value or (reviewer is not None and not nonempty(reviewer)):
+                    errors.append(f"{label}: invalid translation reviewer")
+                if status == "verified" and not nonempty(reviewer):
+                    errors.append(f"{label}: verified translation requires human reviewer")
+
+    for registry, rows in indices.items():
+        for ident, row in rows.items():
+            check(row, ident, TRANSLATABLE.get(registry, ()))
+            if registry == "worship_flows" and isinstance(row.get("steps"), list):
+                for i, step in enumerate(row["steps"], 1):
+                    if isinstance(step, dict):
+                        check(step, f"{ident}/step-{i}", ("instruction",))
+    return errors
+
+
+def localized(row, field, language="zh-TW", include_drafts=False):
+    """Return text, actual language, and translation status; never silently fall back."""
+    if language not in LANGUAGES:
+        raise ValueError("unsupported language")
+    source = row.get("source_language", "zh-TW")
+    original = row.get(field)
+    if language == source:
+        return original, source, "original"
+    candidate = row.get("translations", {}).get(field, {}).get(language, {})
+    if candidate.get("status") == "verified" or (include_drafts and candidate.get("status") == "proposed"):
+        return candidate["text"], language, candidate["status"]
+    return original, source, "fallback"
 
 
 def citation_url(value):
@@ -300,13 +374,28 @@ def link_media(data, args):
     return updated
 
 
-def report(data):
-    lines = ["# Fieldwork status", "", "| Date | Temple | Status | Media | Observations |", "|---|---|---|---:|---:|"]
-    temples = {t["id"]: t["name"] for t in data["temples"]}
+def report(data, language="zh-TW", include_drafts=False):
+    labels = {
+        "zh-TW": ("走訪進度", "日期", "廟宇", "狀態", "影像", "觀察"),
+        "en": ("Fieldwork status", "Date", "Temple", "Status", "Media", "Observations"),
+        "ja": ("訪問記録", "日付", "寺廟", "状態", "画像・動画", "観察"),
+    }
+    heading, *columns = labels[language]
+    lines = ["# " + heading, "", "| " + " | ".join(columns) + " |", "|---|---|---|---:|---:|"]
+    temples = {}
+    for t in data["temples"]:
+        name, actual, status = localized(t, "name", language, include_drafts)
+        suffix = "" if status in ("original", "verified") else f" [{actual}; {status}]"
+        temples[t["id"]] = name + suffix
+    states = {
+        "zh-TW": {"planned": "預定", "completed": "完成", "cancelled": "取消"},
+        "en": {"planned": "Planned", "completed": "Completed", "cancelled": "Cancelled"},
+        "ja": {"planned": "予定", "completed": "完了", "cancelled": "中止"},
+    }
     for visit in sorted(data["visits"], key=lambda r: (r["planned_date"], r["id"])):
         ids = {m["id"] for m in data["media"] if m["visit_id"] == visit["id"]}
         count = sum(bool(ids.intersection(o["evidence_ids"])) for o in data["observations"])
-        lines.append(f"| {visit['planned_date']} | {temples[visit['temple_id']]} | {visit['status']} | {len(ids)} | {count} |")
+        lines.append(f"| {visit['planned_date']} | {temples[visit['temple_id']]} | {states[language][visit['status']]} | {len(ids)} | {count} |")
     return "\n".join(lines)
 
 
@@ -314,7 +403,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("validate")
-    sub.add_parser("report")
+    rep = sub.add_parser("report")
+    rep.add_argument("--lang", choices=LANGUAGES, default="zh-TW")
+    rep.add_argument("--include-drafts", action="store_true")
     ins = sub.add_parser("inspect")
     ins.add_argument("path")
     link = sub.add_parser("link-media")
@@ -335,7 +426,7 @@ def main():
         if args.cmd == "validate":
             print("OK: " + ", ".join(f"{k}={len(v)}" for k, v in data.items()))
         elif args.cmd == "report":
-            print(report(data))
+            print(report(data, args.lang, args.include_drafts))
         else:
             data = link_media(data, args)
             target = ROOT / "data" / "media.json"

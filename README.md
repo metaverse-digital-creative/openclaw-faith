@@ -32,3 +32,7 @@ The data layer now separates deities, aliases, halls, enshrinements, incense bur
 The new registries are initially empty; collect official sources and field evidence before publishing a verified guide. Ci Feng Palace contact details are contributor-supplied and pending verification. Existing fieldwork and media records are preserved.
 
 Chinese entity identifiers use Hanyu Pinyin, with temple IDs following `{location_slug}_{full-name-pinyin}`. See [ID specification](docs/id-specification.md).
+
+## Languages / 語言 / 言語
+
+繁體中文 (`zh-TW`, default) · English (`en`) · 日本語 (`ja`). Shared IDs and evidence; independent reviewed translations. See [language specification](docs/i18n.md). Preview draft English or Japanese names with `python3 faith.py report --lang en --include-drafts` or `--lang ja --include-drafts`.

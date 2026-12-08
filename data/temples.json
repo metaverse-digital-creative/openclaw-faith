@@ -14,7 +14,23 @@
       "source": "community contributor, 2026-12-08; not independently verified"
     },
     "location_slug": "taiwan-pingdong",
-    "name_pinyin": "pingdong-cifeng-gong"
+    "name_pinyin": "pingdong-cifeng-gong",
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Pingtung Cifeng Temple",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; not official naming"
+        },
+        "ja": {
+          "text": "屏東慈鳳宮",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; not official naming"
+        }
+      }
+    }
   },
   {
     "id": "taiwan-pingdong_pingdong-yuhuang-gong",
@@ -24,7 +40,23 @@
     "status": "candidate",
     "source": "initial community fieldwork plan; official details pending verification",
     "location_slug": "taiwan-pingdong",
-    "name_pinyin": "pingdong-yuhuang-gong"
+    "name_pinyin": "pingdong-yuhuang-gong",
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Pingtung Yuhuang Temple",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; not official naming"
+        },
+        "ja": {
+          "text": "屏東玉皇宮",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; not official naming"
+        }
+      }
+    }
   },
   {
     "id": "taiwan-pingdong_pingdong-duchenghuang-miao",
@@ -34,7 +66,23 @@
     "status": "candidate",
     "source": "initial community fieldwork plan; official details pending verification",
     "location_slug": "taiwan-pingdong",
-    "name_pinyin": "pingdong-duchenghuang-miao"
+    "name_pinyin": "pingdong-duchenghuang-miao",
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Pingtung Duchenghuang Temple",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; not official naming"
+        },
+        "ja": {
+          "text": "屏東都城隍廟",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; not official naming"
+        }
+      }
+    }
   },
   {
     "id": "taiwan-pingdong_pingdong-shengdi-miao",
@@ -44,7 +92,23 @@
     "status": "candidate",
     "source": "initial community fieldwork plan; official details pending verification",
     "location_slug": "taiwan-pingdong",
-    "name_pinyin": "pingdong-shengdi-miao"
+    "name_pinyin": "pingdong-shengdi-miao",
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Pingtung Shengdi Temple",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; not official naming"
+        },
+        "ja": {
+          "text": "屏東聖帝廟",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; not official naming"
+        }
+      }
+    }
   },
   {
     "id": "taiwan-pingdong_ziyunshan-dongshan-si",
@@ -54,7 +118,23 @@
     "status": "candidate",
     "source": "initial community fieldwork plan; official details pending verification",
     "location_slug": "taiwan-pingdong",
-    "name_pinyin": "ziyunshan-dongshan-si"
+    "name_pinyin": "ziyunshan-dongshan-si",
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Ziyunshan Dongshan Temple",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; not official naming"
+        },
+        "ja": {
+          "text": "紫雲山東山寺",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; not official naming"
+        }
+      }
+    }
   },
   {
     "id": "taiwan-pingdong_pingdong-kongmiao",
@@ -64,7 +144,23 @@
     "status": "candidate",
     "source": "initial community fieldwork plan; official details pending verification",
     "location_slug": "taiwan-pingdong",
-    "name_pinyin": "pingdong-kongmiao"
+    "name_pinyin": "pingdong-kongmiao",
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Pingtung Confucius Temple",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; not official naming"
+        },
+        "ja": {
+          "text": "屏東孔子廟",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; not official naming"
+        }
+      }
+    }
   },
   {
     "id": "taiwan-pingdong_nanhai-si",
@@ -74,7 +170,23 @@
     "status": "candidate",
     "source": "initial community fieldwork plan; official details pending verification",
     "location_slug": "taiwan-pingdong",
-    "name_pinyin": "nanhai-si"
+    "name_pinyin": "nanhai-si",
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Nanhai Temple",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; not official naming"
+        },
+        "ja": {
+          "text": "南海寺",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; not official naming"
+        }
+      }
+    }
   },
   {
     "id": "taiwan-pingdong_pingyi-xuanji-gong",
@@ -84,7 +196,23 @@
     "status": "candidate",
     "source": "initial community fieldwork plan; official details pending verification",
     "location_slug": "taiwan-pingdong",
-    "name_pinyin": "pingyi-xuanji-gong"
+    "name_pinyin": "pingyi-xuanji-gong",
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Pingyi Xuanji Temple",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; not official naming"
+        },
+        "ja": {
+          "text": "屏邑玄済宮",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; not official naming"
+        }
+      }
+    }
   },
   {
     "id": "taiwan-pingdong_pingdong-tianchao-gong",
@@ -94,7 +222,23 @@
     "status": "candidate",
     "source": "initial community fieldwork plan; official details pending verification",
     "location_slug": "taiwan-pingdong",
-    "name_pinyin": "pingdong-tianchao-gong"
+    "name_pinyin": "pingdong-tianchao-gong",
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Pingtung Tianchao Temple",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; not official naming"
+        },
+        "ja": {
+          "text": "屏東天朝宮",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; not official naming"
+        }
+      }
+    }
   },
   {
     "id": "taiwan-pingdong_pingdongshi-jiawang-gong",
@@ -104,7 +248,23 @@
     "status": "candidate",
     "source": "initial community fieldwork plan; official details pending verification",
     "location_slug": "taiwan-pingdong",
-    "name_pinyin": "pingdongshi-jiawang-gong"
+    "name_pinyin": "pingdongshi-jiawang-gong",
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Pingtung City Jiawang Temple",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; not official naming"
+        },
+        "ja": {
+          "text": "屏東市嘉王宮",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; not official naming"
+        }
+      }
+    }
   },
   {
     "id": "taiwan-pingdong_pingdong-qiaosheng-dian",
@@ -114,6 +274,22 @@
     "status": "candidate",
     "source": "initial community fieldwork plan; official details pending verification",
     "location_slug": "taiwan-pingdong",
-    "name_pinyin": "pingdong-qiaosheng-dian"
+    "name_pinyin": "pingdong-qiaosheng-dian",
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Pingtung Qiaosheng Hall",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; not official naming"
+        },
+        "ja": {
+          "text": "屏東巧聖殿",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; not official naming"
+        }
+      }
+    }
   }
 ]
