@@ -10,6 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import faith
 from scripts import raw_world
+from scripts.life_world import render as render_life_world
 from contributions.generate_widgets import generate as generate_widgets
 
 ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*_[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -118,6 +119,8 @@ def build(root):
     for name, content in generate_widgets(root).items():
         out["widgets/" + name] = content
     out["index.html"] = out["index.html"].replace("</main>", '<section aria-label="Community contribution statistics"><h2>Community contributions</h2><img src="widgets/overview-light.svg" alt="Public GitHub activity and accepted XP" style="max-width:100%;height:auto"><img src="widgets/rankings-light.svg" alt="Optional community XP rankings" style="max-width:100%;height:auto"></section></main>')
+    out["world/index.html"] = page("Life World", render_life_world(temples), "../")
+    out["index.html"] = out["index.html"].replace("</main>", card("Life World · 探索原型", "自由探索與私人模式示意", "world/index.html") + "</main>")
     out.update(raw_world.assets(root))
     out[raw_world.PREFIX+"index.html"] = page("Raw Data Explorer", raw_world.render(data, root), "../../")
     out["index.html"] = out["index.html"].replace("</main>", card("3D Raw Data Explorer", "真實文化資料的地理與知識關聯", "world/explorer/index.html") + "</main>")
