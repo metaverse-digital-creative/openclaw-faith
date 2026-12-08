@@ -75,6 +75,32 @@ class ContributionTests(unittest.TestCase):
         events = [award(), award(id="award-two", outcome="other")]
         self.assertEqual(calculate(events, POLICY), calculate(list(reversed(events)), POLICY))
 
+    def test_rank_opt_in_and_ties(self):
+        policy = {"tiers": [{"minimum": 0, "label": "Seed"},
+                            {"minimum": 10, "label": "Explorer"}]}
+        events = [award(), award(id="two", outcome="two", alias="other-user"),
+                  award(id="three", outcome="three", alias="hidden-user")]
+        rows = calculate(events, POLICY, ["other-user", "example-user"], policy)["ranks"]
+        self.assertEqual([(r["rank"], r["alias"], r["level"]) for r in rows],
+                         [(1, "example-user", "Seed"), (1, "other-user", "Seed")])
+
+    def test_rank_threshold_and_zero(self):
+        policy = {"tiers": [{"minimum": 0, "label": "Seed"},
+                            {"minimum": 30, "label": "Explorer"}]}
+        rows = calculate([award(category="tooling", points=30)], POLICY,
+                         ["example-user", "zero-user"], policy)["ranks"]
+        self.assertEqual(rows, [{"rank": 1, "alias": "example-user",
+                                 "points": 30, "level": "Explorer"}])
+
+    def test_rank_duplicate_opt_in(self):
+        policy = {"tiers": [{"minimum": 0, "label": "Seed"}]}
+        with self.assertRaises(ValueError):
+            calculate([award()], POLICY, ["example-user", "EXAMPLE-USER"], policy)
+
+    def test_rank_removal(self):
+        policy = {"tiers": [{"minimum": 0, "label": "Seed"}]}
+        self.assertEqual(calculate([award()], POLICY, [], policy)["ranks"], [])
+
     def test_generated_readme_is_current(self):
         original = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertEqual(original, updated_readme(original, render(calculate(*load(ROOT)))))

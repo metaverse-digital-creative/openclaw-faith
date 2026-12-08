@@ -1,6 +1,6 @@
 # Contribution points pilot / 貢獻積分實驗
 
-See [Issue #7](https://github.com/metaverse-digital-creative/openclaw-faith/issues/7). Start at zero; learn from actual accepted contributions. This is an optional recognition experiment, not a currency, ranking or promise of rewards.
+See [Issue #7](https://github.com/metaverse-digital-creative/openclaw-faith/issues/7). Start at zero; learn from actual accepted contributions. This is an optional recognition experiment, not a currency or promise of rewards.
 
 - `ledger.json`: append-only accepted awards and explicit reversals. No inferred or retroactive attribution.
 - `policies/v0.1.json`: initial point ranges. Preserve old policies when rules evolve; new versions require a reviewed code change.
@@ -21,4 +21,12 @@ A maintainer-reviewed award records a unique event ID, original merged PR number
 
 The calculator validates structure, not whether a PR actually merged, consent was genuine, or reviewer independence is real. Human review remains mandatory; an award PR must include evidence and must not credit itself before acceptance. No score for donations, religion, private data, sheer output volume or inactivity. Use no scoring or public attribution without consent; withdrawal may require additional Git history privacy remediation. No private data belongs anywhere in this public repo.
 
-A ledger update PR must include regenerated root README stats; existing CI runs the freshness test. CI is read-only and never auto-commits or auto-awards. Only after maintainer approval and merge will the main README change. There is no individual public leaderboard. Review the pilot after ten accepted opted-in outcomes.
+A ledger update PR must include regenerated root README stats; existing CI runs the freshness test. CI is read-only and never auto-commits or auto-awards. Only after maintainer approval and merge will the main README change. The optional public leaderboard requires separate explicit rank-display consent. Review the pilot after ten accepted opted-in outcomes.
+
+## Community ranks (experimental)
+
+`rank-policy.json` defines replaceable level thresholds: Seed 0, Explorer 25, Contributor 100, Builder 250, Steward 500, Pioneer 1000. Levels measure accepted points only and do not confer authority. Ties share the same ordinal rank; aliases sort alphabetically within ties. No inactivity penalty.
+
+`rank-opt-ins.json` lists public GitHub aliases whose holders explicitly consented to individual rank display. This is separate from ledger attribution consent; maintainers must verify consent before adding an alias. No zero-point or non-opted-in rows are displayed. Removing an alias suppresses its rank in future generated output; previously public Git history may remain. Do not link identities across accounts. The initial list is empty.
+
+Every push or PR runs the existing CI, verifies generated README freshness, and publishes a proposed ledger summary in the Actions job summary. Pushes and PRs alone do not earn points. The preview is not a canonical award; only a reviewed ledger update merged into main changes the canonical README. There is no bot that awards points or writes to main.

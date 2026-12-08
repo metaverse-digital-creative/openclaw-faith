@@ -17,7 +17,16 @@
 | :---: | :---: | :---: |
 | **0** | **0** | **0** |
 
-An optional recognition experiment, not a ranking or a promise of rewards. [How points work](contributions/README.md) · [Help shape the experiment](https://github.com/metaverse-digital-creative/openclaw-faith/issues/7).
+An optional recognition experiment, not a promise of rewards. [How points work](contributions/README.md) · [Help shape the experiment](https://github.com/metaverse-digital-creative/openclaw-faith/issues/7).
+
+### Community ranks · 貢獻排行榜
+
+Optional public recognition of accepted contributions, not a measure of personal worth.
+
+| Rank | Contributor | Points | Level |
+| :---: | --- | ---: | --- |
+| — | Be among the first to contribute | — | — |
+
 <!-- contribution-stats:end -->
 
 ## Find your own way to contribute · 用自己的方式參與

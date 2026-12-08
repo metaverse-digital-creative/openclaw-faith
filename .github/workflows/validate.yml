@@ -18,3 +18,5 @@ jobs:
       - run: python faith.py report
       - name: Check generated multilingual temple guides
         run: python scripts/generate_guides.py --check
+      - name: Preview contribution points and ranks
+        run: python contributions/calculate.py --check --summary "$GITHUB_STEP_SUMMARY"

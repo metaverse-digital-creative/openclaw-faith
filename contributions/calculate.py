@@ -25,7 +25,7 @@ def identifier(value, pattern):
     return isinstance(value, str) and pattern.fullmatch(value) is not None
 
 
-def calculate(events, policies):
+def calculate(events, policies, rank_opt_ins=None, rank_policy=None):
     require(isinstance(events, list), "ledger must be a list")
     active = {}
     seen = set()
@@ -74,8 +74,50 @@ def calculate(events, policies):
     for event in active.values():
         aliases[event["alias"].casefold()] += event["points"]
         categories[event["category"]] += event["points"]
-    return {"points": sum(aliases.values()), "outcomes": len(active),
-            "contributors": len(aliases), "categories": dict(sorted(categories.items()))}
+    result = {"points": sum(aliases.values()), "outcomes": len(active),
+              "contributors": len(aliases), "categories": dict(sorted(categories.items()))}
+    if rank_opt_ins is not None:
+        result["ranks"] = calculate_ranks(aliases, rank_opt_ins, rank_policy)
+    return result
+
+
+def calculate_ranks(aliases, opt_ins, policy):
+    require(isinstance(opt_ins, list), "rank opt-ins must be a list")
+    require(all(identifier(alias, HANDLE) for alias in opt_ins), "invalid rank alias")
+    handles = [alias.casefold() for alias in opt_ins]
+    require(len(handles) == len(set(handles)), "duplicate rank opt-in")
+    tiers = policy["tiers"]
+    require(bool(tiers) and tiers[0]["minimum"] == 0, "rank tiers must start at zero")
+    minima = [tier["minimum"] for tier in tiers]
+    require(all(type(n) is int and n >= 0 for n in minima)
+            and minima == sorted(set(minima)), "invalid rank thresholds")
+    require(all(identifier(tier["label"], re.compile(r"[A-Za-z]+")) for tier in tiers),
+            "invalid tier label")
+    rows = []
+    previous_points = None
+    place = 0
+    eligible = sorted(((alias, aliases[alias]) for alias in handles if aliases[alias] > 0),
+                      key=lambda item: (-item[1], item[0]))
+    for index, (alias, points) in enumerate(eligible, 1):
+        if points != previous_points:
+            place = index
+        level = next(tier["label"] for tier in reversed(tiers) if points >= tier["minimum"])
+        rows.append({"rank": place, "alias": alias, "points": points, "level": level})
+        previous_points = points
+    return rows
+
+
+def render_ranks(rows):
+    lines = ["### Community ranks · 貢獻排行榜", "",
+             "Optional public recognition of accepted contributions, not a measure of personal worth.", "",
+             "| Rank | Contributor | Points | Level |",
+             "| :---: | --- | ---: | --- |"]
+    if rows:
+        for row in rows:
+            lines.append(f"| {row['rank']} | [@{row['alias']}](https://github.com/{row['alias']}) | {row['points']} | {row['level']} |")
+    else:
+        lines.append("| — | Be among the first to contribute | — | — |")
+    return "\n".join(lines) + "\n\n"
 
 
 def render(stats):
@@ -84,10 +126,10 @@ def render(stats):
         "| ✨ Contribution points | 🤝 Accepted outcomes | 🌱 Opted-in contributors |\n"
         "| :---: | :---: | :---: |\n"
         f"| **{stats['points']}** | **{stats['outcomes']}** | **{stats['contributors']}** |\n\n"
-        "An optional recognition experiment, not a ranking or a promise of rewards. "
+        "An optional recognition experiment, not a promise of rewards. "
         "[How points work](contributions/README.md) · "
         "[Help shape the experiment](https://github.com/metaverse-digital-creative/openclaw-faith/issues/7).\n"
-        f"{END}"
+        "\n" + render_ranks(stats.get("ranks", [])) + f"{END}"
     )
 
 
@@ -95,7 +137,7 @@ def load(root):
     policy = json.loads((root / "contributions/policies/v0.1.json").read_text(encoding="utf-8"))
     return json.loads((root / "contributions/ledger.json").read_text(encoding="utf-8")), {
         policy["version"]: policy
-    }
+    }, json.loads((root / "contributions/rank-opt-ins.json").read_text(encoding="utf-8")), json.loads((root / "contributions/rank-policy.json").read_text(encoding="utf-8"))
 
 
 def updated_readme(original, block):
@@ -109,6 +151,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="fail if generated README is stale")
     parser.add_argument("--write", action="store_true", help="regenerate README stats")
+    parser.add_argument("--summary", type=Path, help="append proposed stats to a CI step summary")
     args = parser.parse_args()
     if args.check and args.write:
         parser.error("choose --check or --write")
@@ -120,6 +163,9 @@ def main():
         parser.exit(1, "Contribution stats stale; run python contributions/calculate.py --write\n")
     if args.write:
         path.write_text(updated, encoding="utf-8")
+    if args.summary:
+        with args.summary.open("a", encoding="utf-8") as stream:
+            stream.write("## Contribution stats preview\n\nProposed branch ledger only; not a point award. Main README changes after reviewed merge.\n\n" + render(stats) + "\n")
     print(json.dumps(stats, ensure_ascii=False, sort_keys=True))
 
 
