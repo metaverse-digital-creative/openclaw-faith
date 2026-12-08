@@ -30,3 +30,12 @@ class ContributorNotesTests(unittest.TestCase):
         note = (Path(faith.ROOT) / "contributors" / "README.md").read_text(encoding="utf-8")
         self.assertIn("For every published individual evidence file", note)
         self.assertIn("SHA-256", note)
+
+    def test_profile_relative_temple_links_resolve(self):
+        root = Path(faith.ROOT) / "contributors"
+        for profile in root.glob("*/README.md"):
+            note = profile.read_text(encoding="utf-8")
+            for target in re.findall(r"\]\(([a-z0-9_-]+/README\.md)\)", note):
+                with self.subTest(profile=profile, target=target):
+                    self.assertTrue((profile.parent / target).is_file())
+

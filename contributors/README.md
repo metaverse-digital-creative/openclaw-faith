@@ -2,7 +2,7 @@
 
 Contributions by humans and AI are welcome. This area holds optional public research notes, historical visit recollections, proposed observations and approved external media references. It does not extend the canonical JSON schema or imply factual verification.
 
-- [CHAOWEICHIU](CHAOWEICHIU/README.md)
+- [邱昭瑋 · CHAOWEICHIU — 文化走訪時間軸 / Cultural journeys](CHAOWEICHIU/README.md)
 
 ## Structure
 
@@ -38,3 +38,7 @@ Follow contribution PR → CI → independent AI review → human approval. CI c
 - Rights, privacy and access checks:
 - Observations and uncertainties:
 - Related PR:
+
+## Personal cultural timelines
+
+A contributor may use their profile README as a directly browsable timeline. Separate actual visit dates from contribution or documentation dates, mark unknown dates explicitly, link individual temple notes with relative paths, and do not present planned visits or unordered recollections as a confirmed itinerary. Public attribution and personal details require contributor consent. No deployment or core schema change is needed.
