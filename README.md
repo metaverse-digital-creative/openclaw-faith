@@ -48,3 +48,7 @@ Anyone can contribute via an issue or PR. The required sequence is submission â†
 ## Generated temple guides
 
 [Browse all temples in three languages](guides/README.md). Edit JSON, then run `python3 scripts/generate_guides.py`. CI rejects missing, stale or unexpected guide Markdown using `python3 scripts/generate_guides.py --check`. No CI auto-commit; submit generated files with data changes. See [guide generation](docs/guide-generation.md).
+
+## Community contributors
+
+[Contributor evidence and research](contributors/README.md) is separate from canonical JSON. Public media links require confirmed rights, privacy review and verified view-only access. Contributor notes are not official temple guidance.
