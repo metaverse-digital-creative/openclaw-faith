@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 import mimetypes
 import re
 import shutil
@@ -104,6 +105,7 @@ def validate(data):
         need(r, "uncertainty" in r and (r["uncertainty"] is None or nonempty(r["uncertainty"])), "invalid uncertainty")
     errors.extend(validate_worship(indices))
     errors.extend(validate_translations(indices))
+    errors.extend(validate_geography(indices['temples']))
     return errors
 
 
@@ -178,6 +180,87 @@ def localized(row, field, language="zh-TW", include_drafts=False):
     if candidate.get("status") == "verified" or (include_drafts and candidate.get("status") == "proposed"):
         return candidate["text"], language, candidate["status"]
     return original, source, "fallback"
+
+
+def coordinate(value, low, high):
+    return type(value) in (int, float) and low <= value <= high
+
+
+def valid_point(lat, lon):
+    return coordinate(lat, -90, 90) and coordinate(lon, -180, 180)
+
+
+def validate_geography(temples):
+    errors = []
+    for ident, row in temples.items():
+        geo = row.get("geo")
+        if geo is None:
+            continue
+        def need(ok, reason):
+            if not ok:
+                errors.append(f"{ident}: {reason}")
+        if not isinstance(geo, dict):
+            need(False, "geo must be null or object")
+            continue
+        need(valid_point(geo.get("latitude"), geo.get("longitude")), "invalid latitude/longitude")
+        need(geo.get("crs") == "EPSG:4326", "coordinates must use WGS84")
+        need(geo.get("status") in ("proposed", "verified", "rejected"), "invalid geo status")
+        sources = geo.get("sources")
+        need(isinstance(sources, list) and bool(sources) and all(citation_url(s) for s in sources), "coordinate source required")
+        need(valid_date(geo.get("accessed_date")), "invalid source access date")
+        need(geo.get("point_type") in ("unspecified", "entrance", "building_center", "site_center"), "invalid point type")
+        accuracy = geo.get("accuracy_m")
+        need("accuracy_m" in geo and (accuracy is None or coordinate(accuracy, 0, 40075000)), "invalid accuracy")
+        reviewer = geo.get("reviewer")
+        need("reviewer" in geo and (reviewer is None or nonempty(reviewer)), "invalid geo reviewer")
+        if geo.get("status") == "verified":
+            need(nonempty(reviewer), "verified coordinates require reviewer")
+    return errors
+
+
+def distance_km(lat1, lon1, lat2, lon2):
+    """Approximate spherical great-circle distance; no road routing."""
+    if not valid_point(lat1, lon1) or not valid_point(lat2, lon2):
+        raise ValueError("invalid WGS84 latitude/longitude")
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp, dl = p2 - p1, math.radians(lon2 - lon1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 6371.0088 * 2 * math.asin(math.sqrt(min(1.0, max(0.0, a))))
+
+
+def temple_point(data, ident, include_drafts=False):
+    for row in data["temples"]:
+        if row["id"] == ident:
+            geo = row.get("geo")
+            if geo and (geo["status"] == "verified" or include_drafts and geo["status"] == "proposed"):
+                return geo
+            raise ValueError(f"{ident}: no eligible coordinates")
+    raise ValueError(f"unknown temple: {ident}")
+
+
+def temple_distance(data, first, second, include_drafts=False):
+    a, b = (temple_point(data, ident, include_drafts) for ident in (first, second))
+    return {"from": first, "to": second, "distance_km": round(distance_km(a["latitude"], a["longitude"], b["latitude"], b["longitude"]), 3),
+            "method": "haversine", "coordinate_status": [a["status"], b["status"]]}
+
+
+def nearby(data, lat, lon, radius_km, include_drafts=False):
+    if not valid_point(lat, lon) or not coordinate(radius_km, 0, 20040):
+        raise ValueError("invalid origin or radius")
+    rows = []
+    skipped = []
+    for t in data["temples"]:
+        geo = t.get("geo")
+        if not geo or not (geo["status"] == "verified" or include_drafts and geo["status"] == "proposed"):
+            skipped.append(t["id"])
+            continue
+        d = distance_km(lat, lon, geo["latitude"], geo["longitude"])
+        if d <= radius_km:
+            rows.append((d, t["id"], t["name"], geo["status"]))
+    rows.sort()
+    return {"method": "haversine", "radius_km": radius_km,
+            "results": [{"id": ident, "name": name, "distance_km": round(d, 3), "coordinate_status": status} for d, ident, name, status in rows],
+            "skipped_ids": sorted(skipped)}
 
 
 def citation_url(value):
@@ -403,6 +486,15 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("validate")
+    dist = sub.add_parser("distance")
+    dist.add_argument("first")
+    dist.add_argument("second")
+    dist.add_argument("--include-drafts", action="store_true")
+    near = sub.add_parser("nearby")
+    near.add_argument("--lat", type=float, required=True)
+    near.add_argument("--lon", type=float, required=True)
+    near.add_argument("--radius-km", type=float, default=5.0)
+    near.add_argument("--include-drafts", action="store_true")
     rep = sub.add_parser("report")
     rep.add_argument("--lang", choices=LANGUAGES, default="zh-TW")
     rep.add_argument("--include-drafts", action="store_true")
@@ -425,6 +517,10 @@ def main():
             raise ValueError("\n".join(errors))
         if args.cmd == "validate":
             print("OK: " + ", ".join(f"{k}={len(v)}" for k, v in data.items()))
+        elif args.cmd == "distance":
+            print(json.dumps(temple_distance(data, args.first, args.second, args.include_drafts), ensure_ascii=False, indent=2))
+        elif args.cmd == "nearby":
+            print(json.dumps(nearby(data, args.lat, args.lon, args.radius_km, args.include_drafts), ensure_ascii=False, indent=2))
         elif args.cmd == "report":
             print(report(data, args.lang, args.include_drafts))
         else:

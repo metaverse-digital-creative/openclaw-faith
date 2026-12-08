@@ -36,3 +36,7 @@ Chinese entity identifiers use Hanyu Pinyin, with temple IDs following `{locatio
 ## Languages / 語言 / 言語
 
 繁體中文 (`zh-TW`, default) · English (`en`) · 日本語 (`ja`). Shared IDs and evidence; independent reviewed translations. See [language specification](docs/i18n.md). Preview draft English or Japanese names with `python3 faith.py report --lang en --include-drafts` or `--lang ja --include-drafts`.
+
+## Geography
+
+WGS84 temple coordinates and local Python Haversine distance/nearby search. See [geography](docs/geography.md) for examples, verification and known gaps.

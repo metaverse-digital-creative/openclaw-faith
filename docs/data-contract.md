@@ -1,4 +1,4 @@
-# Data contract v3
+# Data contract v4
 
 All JSON registries are arrays with unique IDs. Dates use YYYY-MM-DD. IDs consist of lowercase ASCII letters, numbers, hyphens and at most one underscore. Temple IDs must equal `location_slug` + `_` + `name_pinyin`. See [ID specification](id-specification.md).
 
@@ -53,3 +53,7 @@ The six new registries start empty. This migration deliberately does not assert 
 ## Localization
 
 All human-readable fields can carry reviewed translations according to [language specification](i18n.md). IDs, references, original transcriptions, source URLs and evidence are unchanged. Missing translations do not block contributions.
+
+## Geography
+
+Temple records may contain `geo` (null if unknown) with latitude, longitude, crs, status, sources, reviewer, accessed_date, point_type and accuracy_m. See [geographic specification](geography.md). Coordinates are public temple locations only; user origins are local inputs, never stored in this registry.

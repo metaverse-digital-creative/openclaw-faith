@@ -30,6 +30,19 @@
           "method": "AI draft; not official naming"
         }
       }
+    },
+    "geo": {
+      "latitude": 22.670956,
+      "longitude": 120.486282,
+      "crs": "EPSG:4326",
+      "status": "proposed",
+      "sources": [
+        "https://temple-map.chuimouplus.com/temple/%E6%85%88%E9%B3%B3%E5%AE%AE%E5%B1%8F%E6%9D%B1%E7%B8%A3%E5%AF%BA%E5%BB%9F%E6%8E%A2%E7%B4%A2/"
+      ],
+      "reviewer": null,
+      "accessed_date": "2026-12-08",
+      "point_type": "unspecified",
+      "accuracy_m": null
     }
   },
   {
@@ -56,6 +69,19 @@
           "method": "AI draft; not official naming"
         }
       }
+    },
+    "geo": {
+      "latitude": 22.666674,
+      "longitude": 120.480904,
+      "crs": "EPSG:4326",
+      "status": "proposed",
+      "sources": [
+        "https://religion.olc.tw/%E5%B1%8F%E6%9D%B1%E7%B8%A3/12004a75-7e08-465f-939c-2ca45cec63eb/index.html"
+      ],
+      "reviewer": null,
+      "accessed_date": "2026-12-08",
+      "point_type": "unspecified",
+      "accuracy_m": null
     }
   },
   {
@@ -82,6 +108,19 @@
           "method": "AI draft; not official naming"
         }
       }
+    },
+    "geo": {
+      "latitude": 22.669781,
+      "longitude": 120.487633,
+      "crs": "EPSG:4326",
+      "status": "proposed",
+      "sources": [
+        "https://zh.wikipedia.org/wiki/%E5%B1%8F%E6%9D%B1%E9%83%BD%E5%9F%8E%E9%9A%8D%E5%BB%9F"
+      ],
+      "reviewer": null,
+      "accessed_date": "2026-12-08",
+      "point_type": "unspecified",
+      "accuracy_m": null
     }
   },
   {
@@ -108,6 +147,19 @@
           "method": "AI draft; not official naming"
         }
       }
+    },
+    "geo": {
+      "latitude": 22.671394,
+      "longitude": 120.488152,
+      "crs": "EPSG:4326",
+      "status": "proposed",
+      "sources": [
+        "https://temple-map.chuimouplus.com/temple/%E8%81%96%E5%B8%9D%E5%BB%9F%E5%B1%8F%E6%9D%B1%E7%B8%A3%E5%AF%BA%E5%BB%9F%E6%8E%A2%E7%B4%A2/"
+      ],
+      "reviewer": null,
+      "accessed_date": "2026-12-08",
+      "point_type": "unspecified",
+      "accuracy_m": null
     }
   },
   {
@@ -134,6 +186,19 @@
           "method": "AI draft; not official naming"
         }
       }
+    },
+    "geo": {
+      "latitude": 22.67764,
+      "longitude": 120.48646,
+      "crs": "EPSG:4326",
+      "status": "proposed",
+      "sources": [
+        "https://mapcarta.com/N9678910514"
+      ],
+      "reviewer": null,
+      "accessed_date": "2026-12-08",
+      "point_type": "unspecified",
+      "accuracy_m": null
     }
   },
   {
@@ -160,6 +225,19 @@
           "method": "AI draft; not official naming"
         }
       }
+    },
+    "geo": {
+      "latitude": 22.678666,
+      "longitude": 120.492769,
+      "crs": "EPSG:4326",
+      "status": "proposed",
+      "sources": [
+        "https://tcmb.culture.tw/zh-tw/detail?id=11000001462&indexCode=MOCCOLLECTIONS"
+      ],
+      "reviewer": null,
+      "accessed_date": "2026-12-08",
+      "point_type": "unspecified",
+      "accuracy_m": null
     }
   },
   {
@@ -186,7 +264,8 @@
           "method": "AI draft; not official naming"
         }
       }
-    }
+    },
+    "geo": null
   },
   {
     "id": "taiwan-pingdong_pingyi-xuanji-gong",
@@ -212,7 +291,8 @@
           "method": "AI draft; not official naming"
         }
       }
-    }
+    },
+    "geo": null
   },
   {
     "id": "taiwan-pingdong_pingdong-tianchao-gong",
@@ -238,7 +318,8 @@
           "method": "AI draft; not official naming"
         }
       }
-    }
+    },
+    "geo": null
   },
   {
     "id": "taiwan-pingdong_pingdongshi-jiawang-gong",
@@ -264,7 +345,8 @@
           "method": "AI draft; not official naming"
         }
       }
-    }
+    },
+    "geo": null
   },
   {
     "id": "taiwan-pingdong_pingdong-qiaosheng-dian",
@@ -290,6 +372,19 @@
           "method": "AI draft; not official naming"
         }
       }
+    },
+    "geo": {
+      "latitude": 22.662167,
+      "longitude": 120.481659,
+      "crs": "EPSG:4326",
+      "status": "proposed",
+      "sources": [
+        "https://religion.olc.tw/%E5%B1%8F%E6%9D%B1%E7%B8%A3/913cb472-99c1-4207-b163-00bd7366585b/index.html"
+      ],
+      "reviewer": null,
+      "accessed_date": "2026-12-08",
+      "point_type": "unspecified",
+      "accuracy_m": null
     }
   }
 ]

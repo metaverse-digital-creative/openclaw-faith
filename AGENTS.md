@@ -7,3 +7,5 @@ Read data records and existing issues before proposing work. Never invent attend
 Use the [ID specification](docs/id-specification.md). Preserve full Chinese names and verified Hanyu Pinyin; do not abbreviate temple names or translate them into English IDs. Check collisions and update all references in a single migration if a canonical ID changes.
 
 Follow [language specification](docs/i18n.md): support zh-TW, en and ja without translating identifiers. Preserve source text; label AI translations proposed until independently reviewed. Never treat a verified translation as verification of a factual claim or ritual instruction.
+
+Follow [geography specification](docs/geography.md). Cite public coordinate sources; preserve conflicting observations as unresolved and never invent a location. Do not persist private user origins. Distinguish straight-line distance from route distance.
