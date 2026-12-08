@@ -10,6 +10,10 @@
 
 **[探索廟宇 · Explore temples](guides/README.md)**　·　**[加入貢獻 · Make a contribution](CONTRIBUTING.md)**　·　**[提出想法 · Share an idea](https://github.com/metaverse-digital-creative/openclaw-faith/issues/new)**
 
+## Open Data. Infinite Worlds.
+
+Bring your own AI. Bring your own prompt. Read the [machine-readable data manifest](data-manifest.json), [data consumer guide](docs/data-consumption.md), or [multilingual starter prompts](prompts/README.md). Existing apps are optional reference experiences; the shared knowledge and evidence are independent of any interface.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="contributions/widgets/overview-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="contributions/widgets/overview-light.svg">

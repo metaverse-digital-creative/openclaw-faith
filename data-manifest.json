@@ -1,0 +1,246 @@
+{
+  "manifest_version": 1,
+  "data_contract_version": 4,
+  "repository": "https://github.com/metaverse-digital-creative/openclaw-faith",
+  "data_contract": "docs/data-contract.md",
+  "validator": "faith.py",
+  "quickstart": "prompts/README.md",
+  "languages": [
+    "zh-TW",
+    "en",
+    "ja"
+  ],
+  "registry_policy": "Inspect at one pinned Git revision. Public Git visibility is not blanket redistribution permission. Preserve uncertainty and source rights. Never publish private data or treat planning as attendance.",
+  "registries": [
+    {
+      "name": "temples",
+      "path": "data/temples.json",
+      "id_field": "id",
+      "usage": "public_cultural_knowledge",
+      "statuses": [
+        "candidate",
+        "verified"
+      ],
+      "relationships": []
+    },
+    {
+      "name": "deities",
+      "path": "data/deities.json",
+      "id_field": "id",
+      "usage": "public_cultural_knowledge",
+      "statuses": [
+        "proposed",
+        "verified",
+        "rejected"
+      ],
+      "relationships": [
+        {
+          "field": "evidence_ids",
+          "target": "media",
+          "cardinality": "many"
+        }
+      ]
+    },
+    {
+      "name": "deity_aliases",
+      "path": "data/deity_aliases.json",
+      "id_field": "id",
+      "usage": "public_cultural_knowledge",
+      "statuses": [
+        "proposed",
+        "verified",
+        "rejected"
+      ],
+      "relationships": [
+        {
+          "field": "deity_id",
+          "target": "deities",
+          "cardinality": "one"
+        },
+        {
+          "field": "evidence_ids",
+          "target": "media",
+          "cardinality": "many"
+        }
+      ]
+    },
+    {
+      "name": "halls",
+      "path": "data/halls.json",
+      "id_field": "id",
+      "usage": "public_cultural_knowledge",
+      "statuses": [
+        "proposed",
+        "verified",
+        "rejected"
+      ],
+      "relationships": [
+        {
+          "field": "temple_id",
+          "target": "temples",
+          "cardinality": "one"
+        },
+        {
+          "field": "evidence_ids",
+          "target": "media",
+          "cardinality": "many"
+        }
+      ]
+    },
+    {
+      "name": "enshrinements",
+      "path": "data/enshrinements.json",
+      "id_field": "id",
+      "usage": "public_cultural_knowledge",
+      "statuses": [
+        "proposed",
+        "verified",
+        "rejected"
+      ],
+      "relationships": [
+        {
+          "field": "temple_id",
+          "target": "temples",
+          "cardinality": "one"
+        },
+        {
+          "field": "hall_id",
+          "target": "halls",
+          "cardinality": "one"
+        },
+        {
+          "field": "deity_id",
+          "target": "deities",
+          "cardinality": "one"
+        },
+        {
+          "field": "evidence_ids",
+          "target": "media",
+          "cardinality": "many"
+        }
+      ]
+    },
+    {
+      "name": "incense_burners",
+      "path": "data/incense_burners.json",
+      "id_field": "id",
+      "usage": "public_cultural_knowledge",
+      "statuses": [
+        "proposed",
+        "verified",
+        "rejected"
+      ],
+      "relationships": [
+        {
+          "field": "temple_id",
+          "target": "temples",
+          "cardinality": "one"
+        },
+        {
+          "field": "hall_id",
+          "target": "halls",
+          "cardinality": "optional"
+        },
+        {
+          "field": "evidence_ids",
+          "target": "media",
+          "cardinality": "many"
+        }
+      ]
+    },
+    {
+      "name": "worship_flows",
+      "path": "data/worship_flows.json",
+      "id_field": "id",
+      "usage": "public_cultural_knowledge",
+      "statuses": [
+        "proposed",
+        "verified",
+        "rejected"
+      ],
+      "relationships": [
+        {
+          "field": "temple_id",
+          "target": "temples",
+          "cardinality": "one"
+        },
+        {
+          "field": "evidence_ids",
+          "target": "media",
+          "cardinality": "many"
+        },
+        {
+          "field": "steps[].hall_id",
+          "target": "halls",
+          "cardinality": "optional"
+        },
+        {
+          "field": "steps[].enshrinement_ids",
+          "target": "enshrinements",
+          "cardinality": "many"
+        },
+        {
+          "field": "steps[].incense_burner_ids",
+          "target": "incense_burners",
+          "cardinality": "many"
+        }
+      ]
+    },
+    {
+      "name": "visits",
+      "path": "data/visits.json",
+      "id_field": "id",
+      "usage": "planning_context_not_player_tracking",
+      "statuses": [
+        "planned",
+        "completed",
+        "cancelled"
+      ],
+      "relationships": [
+        {
+          "field": "temple_id",
+          "target": "temples",
+          "cardinality": "one"
+        }
+      ]
+    },
+    {
+      "name": "media",
+      "path": "data/media.json",
+      "id_field": "id",
+      "usage": "rights_and_privacy_required",
+      "statuses": null,
+      "relationships": [
+        {
+          "field": "visit_id",
+          "target": "visits",
+          "cardinality": "one"
+        }
+      ]
+    },
+    {
+      "name": "observations",
+      "path": "data/observations.json",
+      "id_field": "id",
+      "usage": "evidence_claims",
+      "statuses": [
+        "proposed",
+        "verified",
+        "rejected"
+      ],
+      "relationships": [
+        {
+          "field": "evidence_ids",
+          "target": "media",
+          "cardinality": "many"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Nested geo, contact and translations have their own statuses; top-level status does not verify them.",
+    "Observation targets use registry plus id; the validator enforces their dynamic references.",
+    "Relationships listed here are discovery hints, not a replacement for full validation or a claim of comprehensive machine-readable schema.",
+    "Generated guides, Pages and world experiences are optional derived views. Contributions and rankings are separate and never inferred from data counts."
+  ]
+}
