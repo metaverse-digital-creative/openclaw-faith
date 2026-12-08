@@ -1,0 +1,41 @@
+[
+  {
+    "handle": "CHAOWEICHIU",
+    "name": "邱昭瑋 · Wayne Chiu",
+    "recorded_date": "2026-12-08",
+    "places": [
+      {
+        "id": "taiwan-pingdong_pingdong-cifeng-gong",
+        "name": "慈鳳宮",
+        "region": "台灣・屏東",
+        "visit_date": null,
+        "photos": 3,
+        "videos": 0
+      },
+      {
+        "id": "taiwan-pingdong_pingdong-yuhuang-gong",
+        "name": "玉皇宮",
+        "region": "台灣・屏東",
+        "visit_date": null,
+        "photos": 2,
+        "videos": 1
+      },
+      {
+        "id": "china-beijing_yonghe-gong",
+        "name": "雍和宮",
+        "region": "中國・北京",
+        "visit_date": null,
+        "photos": 3,
+        "videos": 0
+      },
+      {
+        "id": "china-beijing_hongluo-si",
+        "name": "紅螺寺",
+        "region": "中國・北京",
+        "visit_date": null,
+        "photos": 6,
+        "videos": 0
+      }
+    ]
+  }
+]
