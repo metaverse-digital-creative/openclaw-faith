@@ -4,7 +4,7 @@
 
 `{location_slug}_{name_pinyin}`
 
-- Location uses lowercase tone-free Hanyu Pinyin geographic tokens, joined by hyphens: initially `taiwan-pingdong` (Taiwan, Pingtung). Add finer confirmed geographic detail if needed to disambiguate; never silently merge same-name temples.
+- Location uses a stable lowercase country/region namespace token followed by tone-free Hanyu Pinyin for Chinese place names, joined by hyphens. Existing namespaces are `taiwan-pingdong` and `china-beijing`; country/region namespace tokens are conventional project identifiers, not necessarily Pinyin. Full temple and deity names remain Hanyu Pinyin. This clarification preserves existing IDs without a migration. Add finer confirmed geographic detail if needed to disambiguate; never silently merge same-name temples.
 - Name uses the full Chinese name in the registry, including geographical prefixes such as 屏東 and suffixes 宮、廟、寺、殿. Preserve Traditional Chinese as the display name. Romanize in Hanyu Pinyin, remove tones, lowercase, use hyphens between meaningful word groups. Word grouping and underscore are project conventions, not an official romanization standard. Resolve polyphonic characters and local proper-name readings with evidence before marking verified. Preserve official alternative English spellings in separate display fields if collected.
 - Store `location_slug` and `name_pinyin` separately. Python enforces the concatenation and ASCII syntax, not linguistic accuracy.
 - Deity IDs use the full Chinese deity name in tone-free Hanyu Pinyin; e.g. `wenchang-dijun`, `tianshang-shengmu`, `yuhuang-dadi`. These are examples, not live deity records. Do not translate into English or include temple location for shared deity entities.

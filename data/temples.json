@@ -386,5 +386,39 @@
       "point_type": "unspecified",
       "accuracy_m": null
     }
+  },
+  {
+    "id": "china-beijing_yonghe-gong",
+    "name": "雍和宮",
+    "location_slug": "china-beijing",
+    "name_pinyin": "yonghe-gong",
+    "region": "北京",
+    "research_topic": "藏傳佛教、清代皇家建築及參拜文化",
+    "status": "candidate",
+    "source": "https://www.beijing.gov.cn/renwen/rwzyd/qxdw/shsherhgdlk/yhg/202309/t20230919_3262461.html",
+    "contact": {
+      "address": "東城區雍和宮大街12號",
+      "website": "https://www.yonghegong.cn/",
+      "phone": null,
+      "status": "proposed",
+      "source": "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1737418/1738088/1742737/523244/index.html"
+    },
+    "geo": null,
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Yonghe Temple (Lama Temple)",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        },
+        "ja": {
+          "text": "雍和宮",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        }
+      }
+    }
   }
 ]

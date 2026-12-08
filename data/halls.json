@@ -1,1 +1,205 @@
-[]
+[
+  {
+    "id": "china-beijing_yonghe-gong-yonghe-men-dian",
+    "temple_id": "china-beijing_yonghe-gong",
+    "name": "雍和門殿",
+    "floor": null,
+    "status": "proposed",
+    "sources": [
+      "https://mzzjw.beijing.gov.cn/bjmz/201912/t20191215_1235552.html",
+      "https://www.beijing.gov.cn/renwen/rwzyd/qxdw/shsherhgdlk/yhg/202309/t20230919_3262461.html"
+    ],
+    "evidence_ids": [],
+    "reviewer": null,
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Yonghe Gate Hall",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        },
+        "ja": {
+          "text": "雍和門殿",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        }
+      }
+    }
+  },
+  {
+    "id": "china-beijing_yonghe-gong-yonghe-gong-dian",
+    "temple_id": "china-beijing_yonghe-gong",
+    "name": "雍和宮殿",
+    "floor": null,
+    "status": "proposed",
+    "sources": [
+      "https://mzzjw.beijing.gov.cn/bjmz/201912/t20191215_1235552.html",
+      "https://www.beijing.gov.cn/renwen/rwzyd/qxdw/shsherhgdlk/yhg/202309/t20230919_3262461.html"
+    ],
+    "evidence_ids": [],
+    "reviewer": null,
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Yonghe Palace Hall",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        },
+        "ja": {
+          "text": "雍和宮殿",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        }
+      }
+    }
+  },
+  {
+    "id": "china-beijing_yonghe-gong-yongyou-dian",
+    "temple_id": "china-beijing_yonghe-gong",
+    "name": "永佑殿",
+    "floor": null,
+    "status": "proposed",
+    "sources": [
+      "https://mzzjw.beijing.gov.cn/bjmz/201912/t20191215_1235552.html",
+      "https://www.beijing.gov.cn/renwen/rwzyd/qxdw/shsherhgdlk/yhg/202309/t20230919_3262461.html"
+    ],
+    "evidence_ids": [],
+    "reviewer": null,
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Yongyou Hall",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        },
+        "ja": {
+          "text": "永佑殿",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        }
+      }
+    }
+  },
+  {
+    "id": "china-beijing_yonghe-gong-falun-dian",
+    "temple_id": "china-beijing_yonghe-gong",
+    "name": "法輪殿",
+    "floor": null,
+    "status": "proposed",
+    "sources": [
+      "https://mzzjw.beijing.gov.cn/bjmz/201912/t20191215_1235552.html",
+      "https://www.beijing.gov.cn/renwen/rwzyd/qxdw/shsherhgdlk/yhg/202309/t20230919_3262461.html"
+    ],
+    "evidence_ids": [],
+    "reviewer": null,
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Falun Hall",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        },
+        "ja": {
+          "text": "法輪殿",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        }
+      }
+    }
+  },
+  {
+    "id": "china-beijing_yonghe-gong-wanfu-ge",
+    "temple_id": "china-beijing_yonghe-gong",
+    "name": "萬福閣",
+    "floor": null,
+    "status": "proposed",
+    "sources": [
+      "https://mzzjw.beijing.gov.cn/bjmz/201912/t20191215_1235552.html",
+      "https://www.beijing.gov.cn/renwen/rwzyd/qxdw/shsherhgdlk/yhg/202309/t20230919_3262461.html"
+    ],
+    "evidence_ids": [],
+    "reviewer": null,
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Wanfu Pavilion",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        },
+        "ja": {
+          "text": "万福閣",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        }
+      }
+    }
+  },
+  {
+    "id": "china-beijing_yonghe-gong-suicheng-dian",
+    "temple_id": "china-beijing_yonghe-gong",
+    "name": "綏成殿",
+    "floor": null,
+    "status": "proposed",
+    "sources": [
+      "https://www.beijing.gov.cn/renwen/rwzyd/qxdw/shsherhgdlk/yhg/202309/t20230919_3262461.html",
+      "https://www.yonghegong.cn/2016-12/26/content_39984666.htm"
+    ],
+    "evidence_ids": [],
+    "reviewer": null,
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Suicheng Hall",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        },
+        "ja": {
+          "text": "綏成殿",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        }
+      }
+    }
+  },
+  {
+    "id": "china-beijing_yonghe-gong-shilun-dian",
+    "temple_id": "china-beijing_yonghe-gong",
+    "name": "時輪殿",
+    "floor": null,
+    "status": "proposed",
+    "sources": [
+      "https://www.yonghegong.cn/node_7249368.htm",
+      "https://www.yonghegong.cn/2019-08/12/content_75091838.htm"
+    ],
+    "evidence_ids": [],
+    "reviewer": null,
+    "translations": {
+      "name": {
+        "en": {
+          "text": "Kalachakra Hall",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        },
+        "ja": {
+          "text": "時輪殿",
+          "status": "proposed",
+          "reviewer": null,
+          "method": "AI draft; human review pending"
+        }
+      }
+    }
+  }
+]
