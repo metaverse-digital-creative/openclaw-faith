@@ -11,7 +11,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
-NAMES = ("temples", "visits", "media", "observations")
+NAMES = ("temples", "deities", "deity_aliases", "halls", "enshrinements",
+         "incense_burners", "worship_flows", "visits", "media", "observations")
 ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 HEX = re.compile(r"[0-9a-f]{64}")
 
@@ -98,6 +99,158 @@ def validate(data):
         if status == "verified" and r.get("kind") in ("historical_claim", "interpretation"):
             need(r, isinstance(sources, list) and bool(sources), "independent sources required")
         need(r, "uncertainty" in r and (r["uncertainty"] is None or nonempty(r["uncertainty"])), "invalid uncertainty")
+    errors.extend(validate_worship(indices))
+    return errors
+
+
+def citation_url(value):
+    """Public reference URL; permit ordinary official-site query parameters."""
+    try:
+        u = urlsplit(value)
+        return (isinstance(value, str) and u.scheme in ("http", "https")
+                and bool(u.hostname) and not u.username and not u.password
+                and not any(c.isspace() for c in value))
+    except (TypeError, ValueError, AttributeError):
+        return False
+
+
+def validate_worship(idx):
+    errors = []
+
+    def need(r, condition, label):
+        if not condition:
+            errors.append(f"{r['id']}: {label}")
+
+    def get(name, value):
+        return idx[name].get(value) if isinstance(value, str) else None
+
+    def refs(values, name):
+        return (isinstance(values, list)
+                and all(get(name, v) is not None for v in values)
+                and len(values) == len(set(values)))
+
+    def provenance(r):
+        status = r.get("status")
+        need(r, status in ("proposed", "verified", "rejected"), "invalid knowledge status")
+        sources = r.get("sources")
+        evidence = r.get("evidence_ids")
+        need(r, isinstance(sources, list) and all(citation_url(s) for s in sources), "invalid source URLs")
+        need(r, refs(evidence, "media"), "invalid evidence IDs")
+        reviewer = r.get("reviewer")
+        need(r, "reviewer" in r and (reviewer is None or nonempty(reviewer)), "invalid reviewer")
+        if status == "verified":
+            need(r, nonempty(reviewer) and bool(sources or evidence), "verified knowledge requires reviewer and evidence or source")
+
+    def optional_text(r, field):
+        need(r, field in r and (r[field] is None or nonempty(r[field])), f"invalid {field}")
+
+    def same_temple(name, ident, temple):
+        row = get(name, ident)
+        return row is not None and row.get("temple_id") == temple
+
+    def evidence_scope(r, temple):
+        for ident in r.get("evidence_ids", []) if isinstance(r.get("evidence_ids"), list) else []:
+            media = get("media", ident)
+            if media:
+                visit = get("visits", media.get("visit_id"))
+                need(r, visit is not None and visit.get("temple_id") == temple, "evidence belongs to another temple")
+
+    for name in ("deities", "deity_aliases", "halls", "enshrinements", "incense_burners", "worship_flows"):
+        for r in idx[name].values():
+            provenance(r)
+
+    for r in idx["deities"].values():
+        need(r, nonempty(r.get("name")), "missing deity name")
+        optional_text(r, "intro")
+        optional_text(r, "tradition")
+
+    for r in idx["deity_aliases"].values():
+        need(r, get("deities", r.get("deity_id")) is not None, "unknown deity")
+        need(r, nonempty(r.get("name")), "missing alias")
+        optional_text(r, "locale")
+
+    for r in idx["halls"].values():
+        need(r, get("temples", r.get("temple_id")) is not None, "unknown temple")
+        need(r, nonempty(r.get("name")), "missing hall name")
+        optional_text(r, "floor")
+        evidence_scope(r, r.get("temple_id"))
+
+    for r in idx["enshrinements"].values():
+        temple = r.get("temple_id")
+        need(r, get("temples", temple) is not None, "unknown temple")
+        need(r, get("deities", r.get("deity_id")) is not None, "unknown deity")
+        need(r, same_temple("halls", r.get("hall_id"), temple), "hall must belong to temple")
+        optional_text(r, "role")
+        evidence_scope(r, temple)
+
+    for r in idx["incense_burners"].values():
+        temple = r.get("temple_id")
+        need(r, get("temples", temple) is not None, "unknown temple")
+        need(r, "hall_id" in r and (r["hall_id"] is None or same_temple("halls", r["hall_id"], temple)), "burner hall must belong to temple")
+        need(r, nonempty(r.get("name")), "missing burner name")
+        optional_text(r, "number")
+        evidence_scope(r, temple)
+
+    for r in idx["worship_flows"].values():
+        temple = r.get("temple_id")
+        need(r, get("temples", temple) is not None, "unknown temple")
+        need(r, nonempty(r.get("name")), "missing flow name")
+        evidence_scope(r, temple)
+        steps = r.get("steps")
+        if not isinstance(steps, list):
+            need(r, False, "steps must be an array")
+            continue
+        verified = r.get("status") == "verified"
+        if verified:
+            need(r, bool(steps), "verified flow requires steps")
+        for position, step in enumerate(steps, 1):
+            if not isinstance(step, dict):
+                need(r, False, "invalid flow step")
+                continue
+            need(r, type(step.get("order")) is int and step["order"] == position, "steps must be consecutively ordered from 1")
+            need(r, nonempty(step.get("instruction")), "missing step instruction")
+            hall = step.get("hall_id")
+            need(r, "hall_id" in step and (hall is None or same_temple("halls", hall, temple)), "step hall must belong to temple")
+            for field, name in (("enshrinement_ids", "enshrinements"), ("incense_burner_ids", "incense_burners")):
+                values = step.get(field)
+                need(r, refs(values, name), f"invalid {field}")
+                if isinstance(values, list):
+                    for ident in values:
+                        target = get(name, ident)
+                        need(r, target is not None and target.get("temple_id") == temple, "step target must belong to temple")
+                        if target:
+                            need(r, hall is None or target.get("hall_id") in (None, hall), "step target conflicts with hall")
+                            if verified:
+                                need(r, target.get("status") == "verified", "verified flow references unverified target")
+            if verified and hall is not None:
+                target = get("halls", hall)
+                need(r, target is not None and target.get("status") == "verified", "verified flow references unverified hall")
+
+    # Observations can describe the objects in the actual visit, not merely the image.
+    for r in idx["observations"].values():
+        if "targets" not in r:
+            continue
+        targets = r["targets"]
+        if not isinstance(targets, list):
+            need(r, False, "targets must be an array")
+            continue
+        scope = set()
+        ids = r.get("evidence_ids")
+        if isinstance(ids, list):
+            for ident in ids:
+                m = get("media", ident)
+                v = get("visits", m.get("visit_id")) if m else None
+                if v and isinstance(v.get("temple_id"), str):
+                    scope.add(v["temple_id"])
+        for t in targets:
+            if not isinstance(t, dict) or t.get("registry") not in ("temples", "deities", "halls", "enshrinements", "incense_burners", "worship_flows"):
+                need(r, False, "invalid observation target")
+                continue
+            row = get(t["registry"], t.get("id"))
+            need(r, row is not None, "unknown observation target")
+            if row and t["registry"] != "deities":
+                temple = row["id"] if t["registry"] == "temples" else row.get("temple_id")
+                need(r, isinstance(temple, str) and scope == {temple}, "observation target conflicts with evidence temple")
     return errors
 
 

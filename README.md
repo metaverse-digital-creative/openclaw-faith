@@ -24,3 +24,9 @@ python3 faith.py inspect /path/to/photo.jpg
 See [fieldwork workflow](docs/fieldwork.md), [data contract](docs/data-contract.md), and [contribution guidance](CONTRIBUTING.md). Python 3.11+; standard library only for validation. Optional Pillow extracts image format and dimensions; optional ffprobe extracts video duration and dimensions. No GPS, EXIF identity, private Drive URLs or raw images are exported. The media linking command does not upload a file or verify public accessibility.
 
 The first five visits are proposed dates, not confirmed attendance; remaining temples are candidates. No images or decoded observations exist yet.
+
+## Faith Journey
+
+The data layer now separates deities, aliases, halls, enshrinements, incense burners and temple-specific worship flows. It supports linking future approved photo evidence and observations to these entities. See [data contract v2](docs/data-contract.md#deity-knowledge-and-worship-journeys).
+
+The new registries are initially empty; collect official sources and field evidence before publishing a verified guide. Ci Feng Palace contact details are contributor-supplied and pending verification. Existing fieldwork and media records are preserved.

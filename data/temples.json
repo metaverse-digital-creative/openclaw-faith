@@ -5,7 +5,14 @@
     "region": "屏東",
     "research_topic": "媽祖信仰與地方歷史",
     "status": "candidate",
-    "source": "initial community fieldwork plan; official details pending verification"
+    "source": "initial community fieldwork plan; official details pending verification",
+    "contact": {
+      "address": "900屏東縣屏東市光榮里中山路39號",
+      "website": "http://www.323pt.org.tw/index.php",
+      "phone": "087322967",
+      "status": "proposed",
+      "source": "community contributor, 2026-12-08; not independently verified"
+    }
   },
   {
     "id": "pt-yuhuang",

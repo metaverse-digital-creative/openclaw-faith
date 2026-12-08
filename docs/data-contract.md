@@ -1,4 +1,4 @@
-# Data contract v1
+# Data contract v2
 
 All JSON registries are arrays with unique IDs. Dates use YYYY-MM-DD. IDs consist of lowercase ASCII letters, numbers and hyphens.
 
@@ -28,3 +28,24 @@ Illustrative observation (not evidence; do not commit to live registry):
 ```
 
 A future extension may add bounding boxes, transcript timestamps, multilingual content and public derivatives. Use additive schema changes with tests and document migration.
+
+## Deity knowledge and worship journeys
+
+All six registries are independent of a particular visit. Records use `status` (proposed / verified / rejected), `sources` (public source URLs, including official pages with query parameters), `evidence_ids` (IDs of approved media, may be empty), and `reviewer` (null until reviewed). Verified records require a consenting reviewer plus a source or media. A source link alone does not prove a claim. No private or authenticated links, token-bearing URLs or identifiable private information may be included.
+
+| Registry | Additional fields (besides id and provenance) |
+|---|---|
+| deities | name, intro (nullable), tradition (nullable) |
+| deity_aliases | deity_id, name, locale (nullable) |
+| halls | temple_id, name, floor (nullable, exact local label) |
+| enshrinements | temple_id, hall_id, deity_id, role (nullable) |
+| incense_burners | temple_id, hall_id (nullable), name, number (nullable string) |
+| worship_flows | temple_id, name, steps (ordered array) |
+
+Each step has `order` (integer starting from 1), `hall_id` (nullable), `enshrinement_ids` (array), `incense_burner_ids` (array), `instruction` (plain-language text). A verified flow must contain at least one step and reference only verified halls/enshrinements/burners; all location-specific references must belong to the same temple, and must not conflict with the specified hall. Temple-specific evidence must originate from that temple. A proposed flow can be empty: never infer a ritual order or burner number from a general description.
+
+Existing observations may optionally include `targets`: array of objects with `registry` (temples, deities, halls, enshrinements, incense_burners, worship_flows) and `id`. Local targets must match the temple of the referenced visit evidence.
+
+Temple contact information may contain a `contact` object with address, website, phone, status, source; the initial Ci Feng contact was supplied by a contributor and is explicitly proposed, not independently verified. Preserve the original contact text.
+
+The six new registries start empty. This migration deliberately does not assert the temple's worship route, floors or altar positions from conflicting prior descriptions. A temple-specific flow is distinct from a general deity introduction. Use fieldwork and the temple's official instructions to fill it, allowing different customs at different temples. Do not treat proposed records as visitor instructions.
