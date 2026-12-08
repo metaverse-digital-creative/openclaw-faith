@@ -1,6 +1,6 @@
 [
   {
-    "id": "pt-cifeng",
+    "id": "taiwan-pingdong_pingdong-cifeng-gong",
     "name": "屏東慈鳳宮",
     "region": "屏東",
     "research_topic": "媽祖信仰與地方歷史",
@@ -12,86 +12,108 @@
       "phone": "087322967",
       "status": "proposed",
       "source": "community contributor, 2026-12-08; not independently verified"
-    }
+    },
+    "location_slug": "taiwan-pingdong",
+    "name_pinyin": "pingdong-cifeng-gong"
   },
   {
-    "id": "pt-yuhuang",
+    "id": "taiwan-pingdong_pingdong-yuhuang-gong",
     "name": "屏東玉皇宮",
     "region": "屏東",
     "research_topic": "天公信仰",
     "status": "candidate",
-    "source": "initial community fieldwork plan; official details pending verification"
+    "source": "initial community fieldwork plan; official details pending verification",
+    "location_slug": "taiwan-pingdong",
+    "name_pinyin": "pingdong-yuhuang-gong"
   },
   {
-    "id": "pt-chenghuang",
+    "id": "taiwan-pingdong_pingdong-duchenghuang-miao",
     "name": "屏東都城隍廟",
     "region": "屏東",
     "research_topic": "地方守護與公益",
     "status": "candidate",
-    "source": "initial community fieldwork plan; official details pending verification"
+    "source": "initial community fieldwork plan; official details pending verification",
+    "location_slug": "taiwan-pingdong",
+    "name_pinyin": "pingdong-duchenghuang-miao"
   },
   {
-    "id": "pt-shengdi",
+    "id": "taiwan-pingdong_pingdong-shengdi-miao",
     "name": "屏東聖帝廟",
     "region": "屏東",
     "research_topic": "關公信仰",
     "status": "candidate",
-    "source": "initial community fieldwork plan; official details pending verification"
+    "source": "initial community fieldwork plan; official details pending verification",
+    "location_slug": "taiwan-pingdong",
+    "name_pinyin": "pingdong-shengdi-miao"
   },
   {
-    "id": "pt-dongshan",
+    "id": "taiwan-pingdong_ziyunshan-dongshan-si",
     "name": "紫雲山東山寺",
     "region": "屏東",
     "research_topic": "佛教文化",
     "status": "candidate",
-    "source": "initial community fieldwork plan; official details pending verification"
+    "source": "initial community fieldwork plan; official details pending verification",
+    "location_slug": "taiwan-pingdong",
+    "name_pinyin": "ziyunshan-dongshan-si"
   },
   {
-    "id": "pt-confucius",
+    "id": "taiwan-pingdong_pingdong-kongmiao",
     "name": "屏東孔廟",
     "region": "屏東",
     "research_topic": "儒家文化",
     "status": "candidate",
-    "source": "initial community fieldwork plan; official details pending verification"
+    "source": "initial community fieldwork plan; official details pending verification",
+    "location_slug": "taiwan-pingdong",
+    "name_pinyin": "pingdong-kongmiao"
   },
   {
-    "id": "pt-nanhai",
+    "id": "taiwan-pingdong_nanhai-si",
     "name": "南海寺",
     "region": "屏東",
     "research_topic": "寺院文化",
     "status": "candidate",
-    "source": "initial community fieldwork plan; official details pending verification"
+    "source": "initial community fieldwork plan; official details pending verification",
+    "location_slug": "taiwan-pingdong",
+    "name_pinyin": "nanhai-si"
   },
   {
-    "id": "pt-xuanji",
+    "id": "taiwan-pingdong_pingyi-xuanji-gong",
     "name": "屏邑玄濟宮",
     "region": "屏東",
     "research_topic": null,
     "status": "candidate",
-    "source": "initial community fieldwork plan; official details pending verification"
+    "source": "initial community fieldwork plan; official details pending verification",
+    "location_slug": "taiwan-pingdong",
+    "name_pinyin": "pingyi-xuanji-gong"
   },
   {
-    "id": "pt-tianchao",
+    "id": "taiwan-pingdong_pingdong-tianchao-gong",
     "name": "屏東天朝宮",
     "region": "屏東",
     "research_topic": null,
     "status": "candidate",
-    "source": "initial community fieldwork plan; official details pending verification"
+    "source": "initial community fieldwork plan; official details pending verification",
+    "location_slug": "taiwan-pingdong",
+    "name_pinyin": "pingdong-tianchao-gong"
   },
   {
-    "id": "pt-jiawang",
+    "id": "taiwan-pingdong_pingdongshi-jiawang-gong",
     "name": "屏東市嘉王宮",
     "region": "屏東",
     "research_topic": null,
     "status": "candidate",
-    "source": "initial community fieldwork plan; official details pending verification"
+    "source": "initial community fieldwork plan; official details pending verification",
+    "location_slug": "taiwan-pingdong",
+    "name_pinyin": "pingdongshi-jiawang-gong"
   },
   {
-    "id": "pt-qiaosheng",
+    "id": "taiwan-pingdong_pingdong-qiaosheng-dian",
     "name": "屏東巧聖殿",
     "region": "屏東",
     "research_topic": null,
     "status": "candidate",
-    "source": "initial community fieldwork plan; official details pending verification"
+    "source": "initial community fieldwork plan; official details pending verification",
+    "location_slug": "taiwan-pingdong",
+    "name_pinyin": "pingdong-qiaosheng-dian"
   }
 ]

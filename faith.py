@@ -13,7 +13,8 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent
 NAMES = ("temples", "deities", "deity_aliases", "halls", "enshrinements",
          "incense_burners", "worship_flows", "visits", "media", "observations")
-ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*(?:_[a-z0-9]+(?:-[a-z0-9]+)*)?")
 HEX = re.compile(r"[0-9a-f]{64}")
 
 
@@ -65,6 +66,8 @@ def validate(data):
     def ref(value, name):
         return isinstance(value, str) and value in indices[name]
     for r in indices["temples"].values():
+        location, name = r.get("location_slug"), r.get("name_pinyin")
+        need(r, isinstance(location, str) and bool(SLUG.fullmatch(location)) and isinstance(name, str) and bool(SLUG.fullmatch(name)) and r["id"] == f"{location}_{name}", "temple id must equal location_slug + underscore + full name_pinyin")
         need(r, all(nonempty(r.get(k)) for k in ("name", "region", "source")), "missing temple metadata")
         need(r, r.get("status") in ("candidate", "verified"), "invalid temple status")
         need(r, "research_topic" in r and (r["research_topic"] is None or nonempty(r["research_topic"])), "invalid research topic")

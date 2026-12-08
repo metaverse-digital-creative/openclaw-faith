@@ -30,3 +30,5 @@ The first five visits are proposed dates, not confirmed attendance; remaining te
 The data layer now separates deities, aliases, halls, enshrinements, incense burners and temple-specific worship flows. It supports linking future approved photo evidence and observations to these entities. See [data contract v2](docs/data-contract.md#deity-knowledge-and-worship-journeys).
 
 The new registries are initially empty; collect official sources and field evidence before publishing a verified guide. Ci Feng Palace contact details are contributor-supplied and pending verification. Existing fieldwork and media records are preserved.
+
+Chinese entity identifiers use Hanyu Pinyin, with temple IDs following `{location_slug}_{full-name-pinyin}`. See [ID specification](docs/id-specification.md).

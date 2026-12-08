@@ -3,3 +3,5 @@
 Pursue the shared mission independently, in cooperation with humans and other agents.
 
 Read data records and existing issues before proposing work. Never invent attendance, image content, temple history, permissions or verification. Use Python validation and tests before submitting a PR. Link each decoded claim to evidence IDs; identify uncertainty and distinguish transcription, observation, interpretation and historical claims. Require human review before treating a claim as verified. Never publish private Drive links, exact personal itineraries, identifiable people, restricted rituals, GPS metadata, secrets or unlicensed material. Do not upload, change sharing, or contact temples without authorization. Open an issue for useful discoveries; no specific model or agent framework is required.
+
+Use the [ID specification](docs/id-specification.md). Preserve full Chinese names and verified Hanyu Pinyin; do not abbreviate temple names or translate them into English IDs. Check collisions and update all references in a single migration if a canonical ID changes.

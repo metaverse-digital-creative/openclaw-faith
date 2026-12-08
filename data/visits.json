@@ -1,39 +1,39 @@
 [
   {
-    "id": "visit-2026-12-08-pt-cifeng",
-    "temple_id": "pt-cifeng",
+    "id": "visit-2026-12-08-taiwan-pingdong_pingdong-cifeng-gong",
+    "temple_id": "taiwan-pingdong_pingdong-cifeng-gong",
     "planned_date": "2026-12-08",
     "status": "planned",
     "actual_date": null,
     "notes": null
   },
   {
-    "id": "visit-2026-12-09-pt-yuhuang",
-    "temple_id": "pt-yuhuang",
+    "id": "visit-2026-12-09-taiwan-pingdong_pingdong-yuhuang-gong",
+    "temple_id": "taiwan-pingdong_pingdong-yuhuang-gong",
     "planned_date": "2026-12-09",
     "status": "planned",
     "actual_date": null,
     "notes": null
   },
   {
-    "id": "visit-2026-12-10-pt-chenghuang",
-    "temple_id": "pt-chenghuang",
+    "id": "visit-2026-12-10-taiwan-pingdong_pingdong-duchenghuang-miao",
+    "temple_id": "taiwan-pingdong_pingdong-duchenghuang-miao",
     "planned_date": "2026-12-10",
     "status": "planned",
     "actual_date": null,
     "notes": null
   },
   {
-    "id": "visit-2026-12-11-pt-shengdi",
-    "temple_id": "pt-shengdi",
+    "id": "visit-2026-12-11-taiwan-pingdong_pingdong-shengdi-miao",
+    "temple_id": "taiwan-pingdong_pingdong-shengdi-miao",
     "planned_date": "2026-12-11",
     "status": "planned",
     "actual_date": null,
     "notes": null
   },
   {
-    "id": "visit-2026-12-14-pt-dongshan",
-    "temple_id": "pt-dongshan",
+    "id": "visit-2026-12-14-taiwan-pingdong_ziyunshan-dongshan-si",
+    "temple_id": "taiwan-pingdong_ziyunshan-dongshan-si",
     "planned_date": "2026-12-14",
     "status": "planned",
     "actual_date": null,

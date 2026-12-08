@@ -1,10 +1,10 @@
 # Data contract v2
 
-All JSON registries are arrays with unique IDs. Dates use YYYY-MM-DD. IDs consist of lowercase ASCII letters, numbers and hyphens.
+All JSON registries are arrays with unique IDs. Dates use YYYY-MM-DD. IDs consist of lowercase ASCII letters, numbers, hyphens and at most one underscore. Temple IDs must equal `location_slug` + `_` + `name_pinyin`. See [ID specification](id-specification.md).
 
 | Registry | Required fields |
 |---|---|
-| temples | id, name, region, research_topic (nullable), status (candidate/verified), source |
+| temples | id, name, location_slug, name_pinyin, region, research_topic (nullable), status (candidate/verified), source |
 | visits | id, temple_id, planned_date, status (planned/completed/cancelled), actual_date (null until completed), notes (nullable) |
 | media | id, visit_id, captured_date, public_url (HTTPS without userinfo, query or fragment), sha256 (of released derivative), bytes, mime_hint, license, rights_confirmed, privacy_reviewed |
 | observations | id, evidence_ids (nonempty media IDs), kind, text, method, status, reviewer (nullable), sources (list of public URLs), uncertainty (nullable) |

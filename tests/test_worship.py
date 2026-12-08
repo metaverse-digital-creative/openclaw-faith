@@ -11,10 +11,10 @@ class WorshipTests(unittest.TestCase):
         self.base = dict(status="proposed", sources=[], evidence_ids=[], reviewer=None)
         self.data["deities"].append(dict(self.base, id="test-deity", name="Test deity", intro=None, tradition=None))
         self.data["deity_aliases"].append(dict(self.base, id="test-alias", deity_id="test-deity", name="Test alias", locale=None))
-        self.data["halls"].append(dict(self.base, id="test-hall", temple_id="pt-cifeng", name="Test hall", floor=None))
-        self.data["enshrinements"].append(dict(self.base, id="test-enshrinement", temple_id="pt-cifeng", hall_id="test-hall", deity_id="test-deity", role=None))
-        self.data["incense_burners"].append(dict(self.base, id="test-burner", temple_id="pt-cifeng", hall_id="test-hall", name="Test burner", number=None))
-        self.data["worship_flows"].append(dict(self.base, id="test-flow", temple_id="pt-cifeng", name="Test flow",
+        self.data["halls"].append(dict(self.base, id="test-hall", temple_id="taiwan-pingdong_pingdong-cifeng-gong", name="Test hall", floor=None))
+        self.data["enshrinements"].append(dict(self.base, id="test-enshrinement", temple_id="taiwan-pingdong_pingdong-cifeng-gong", hall_id="test-hall", deity_id="test-deity", role=None))
+        self.data["incense_burners"].append(dict(self.base, id="test-burner", temple_id="taiwan-pingdong_pingdong-cifeng-gong", hall_id="test-hall", name="Test burner", number=None))
+        self.data["worship_flows"].append(dict(self.base, id="test-flow", temple_id="taiwan-pingdong_pingdong-cifeng-gong", name="Test flow",
             steps=[dict(order=1, hall_id="test-hall", enshrinement_ids=["test-enshrinement"],
                         incense_burner_ids=["test-burner"], instruction="Synthetic instruction")]))
         self.flow = self.data["worship_flows"][-1]
@@ -31,11 +31,11 @@ class WorshipTests(unittest.TestCase):
         self.assertTrue(faith.validate(self.data))
 
     def test_cross_temple_hall(self):
-        self.data["halls"][-1]["temple_id"] = "pt-yuhuang"
+        self.data["halls"][-1]["temple_id"] = "taiwan-pingdong_pingdong-yuhuang-gong"
         self.assertTrue(faith.validate(self.data))
 
     def test_cross_temple_burner(self):
-        self.data["incense_burners"][-1]["temple_id"] = "pt-yuhuang"
+        self.data["incense_burners"][-1]["temple_id"] = "taiwan-pingdong_pingdong-yuhuang-gong"
         self.assertTrue(faith.validate(self.data))
 
     def test_unknown_enshrinement(self):
@@ -87,5 +87,5 @@ class WorshipTests(unittest.TestCase):
             text="Synthetic", method="Synthetic", status="proposed", reviewer=None, sources=[], uncertainty=None,
             targets=[dict(registry="halls", id="test-hall")]))
         self.assertEqual(faith.validate(self.data), [])
-        self.data["observations"][-1]["targets"] = [dict(registry="temples", id="pt-yuhuang")]
+        self.data["observations"][-1]["targets"] = [dict(registry="temples", id="taiwan-pingdong_pingdong-yuhuang-gong")]
         self.assertTrue(faith.validate(self.data))
