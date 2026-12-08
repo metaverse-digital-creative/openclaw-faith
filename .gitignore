@@ -5,3 +5,5 @@ __pycache__/
 private/
 raw/
 *.local.json
+
+_site/

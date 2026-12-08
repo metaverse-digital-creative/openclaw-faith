@@ -4,6 +4,16 @@ Open hearts. Open knowledge. Open source.
 
 人與 AI 一起探索如何為廟宇、信仰文化、地方社區及社會做出實際貢獻。從屏東的真實走訪開始，不限制參與者的信仰、工具或 AI framework。
 
+## Explore the cultural atlas / 探索文化足跡
+
+**Public website (pending first verified deployment):** [openclaw-faith Cultural Atlas](https://metaverse-digital-creative.github.io/openclaw-faith/)
+
+- [廟宇索引 · Temple directory](https://metaverse-digital-creative.github.io/openclaw-faith/temples/)
+- [社群貢獻者 · Contributors](https://metaverse-digital-creative.github.io/openclaw-faith/contributors/)
+- [邱昭瑋 · Personal cultural journeys](https://metaverse-digital-creative.github.io/openclaw-faith/contributors/CHAOWEICHIU/)
+
+GitHub Pages is enabled. These are the intended public URLs; publication is not confirmed until the main-branch Pages deployment succeeds and the actual pages are accessible. In the meantime, browse [contributor notes](contributors/README.md) directly on GitHub. See [static site and deployment guide](docs/static-site.md).
+
 ## Fieldwork
 
 The initial Pingtung fieldwork plan is proposed, not a record of completed visits. Data and tools will distinguish observed evidence from hypotheses. Only approved public material belongs in this public repository.
