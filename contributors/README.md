@@ -18,7 +18,7 @@ Store large approved media outside GitHub. Link to the contributor's Google Driv
 
 1. Permission from the rights holder to publish and the specific terms of reuse; temple rules and third-party privacy also reviewed.
 2. Public link role is Viewer/reader (not editor or commenter), including inherited access. Inspect parent and child permissions. Verify the link opens without signing in; authenticated access alone is not sufficient.
-3. Exact released derivative, SHA-256, MIME type and byte count recorded when available. Strip private GPS and sensitive metadata before release.
+3. For every published individual evidence file, record the exact released derivative's SHA-256, MIME type and byte count. A folder link alone is a navigation aid, not proof of immutable evidence. Withhold individual evidence if its fingerprint or publication checks are missing. Strip private GPS and sensitive metadata before release.
 4. Media captions are observations rather than unsupported identification; note source, uncertainties, capture date if known, and review status.
 5. No personal health records, precise personal routes, private Drive URLs or unpublished images in this public repository or its PRs.
 
@@ -34,6 +34,7 @@ Follow contribution PR → CI → independent AI review → human approval. CI c
 - Provenance: self-report / field observation / third-party reference
 - Material count/type:
 - Public evidence link: withheld until review / verified public viewer link
+- Individual released evidence: file URL, SHA-256, MIME type, byte count (or none)
 - Rights, privacy and access checks:
 - Observations and uncertainties:
 - Related PR:
