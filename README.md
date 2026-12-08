@@ -40,3 +40,7 @@ Chinese entity identifiers use Hanyu Pinyin, with temple IDs following `{locatio
 ## Geography
 
 WGS84 temple coordinates and local Python Haversine distance/nearby search. See [geography](docs/geography.md) for examples, verification and known gaps.
+
+## Generated temple guides
+
+[Browse all temples in three languages](guides/README.md). Edit JSON, then run `python3 scripts/generate_guides.py`. CI rejects missing, stale or unexpected guide Markdown using `python3 scripts/generate_guides.py --check`. No CI auto-commit; submit generated files with data changes. See [guide generation](docs/guide-generation.md).
