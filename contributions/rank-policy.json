@@ -1,0 +1,29 @@
+{
+  "version": "0.1",
+  "tiers": [
+    {
+      "minimum": 0,
+      "label": "Seed"
+    },
+    {
+      "minimum": 25,
+      "label": "Explorer"
+    },
+    {
+      "minimum": 100,
+      "label": "Contributor"
+    },
+    {
+      "minimum": 250,
+      "label": "Builder"
+    },
+    {
+      "minimum": 500,
+      "label": "Steward"
+    },
+    {
+      "minimum": 1000,
+      "label": "Pioneer"
+    }
+  ]
+}

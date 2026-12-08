@@ -1,0 +1,45 @@
+{
+  "version": "0.1",
+  "categories": {
+    "correction": [
+      5,
+      5
+    ],
+    "source": [
+      10,
+      10
+    ],
+    "accessibility": [
+      10,
+      10
+    ],
+    "media": [
+      15,
+      15
+    ],
+    "metadata": [
+      15,
+      15
+    ],
+    "translation": [
+      20,
+      20
+    ],
+    "review": [
+      20,
+      20
+    ],
+    "fieldwork": [
+      30,
+      30
+    ],
+    "tooling": [
+      30,
+      50
+    ],
+    "research": [
+      50,
+      100
+    ]
+  }
+}
