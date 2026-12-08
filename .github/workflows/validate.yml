@@ -31,3 +31,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python contributions/github_activity.py --summary "$GITHUB_STEP_SUMMARY"
+      - name: Check generated community widgets
+        run: python -m contributions.generate_widgets --check

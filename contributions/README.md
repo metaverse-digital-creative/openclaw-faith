@@ -42,3 +42,16 @@ On PR events, the Actions summary uses the GitHub-provided PR author, not the pe
 The root README shows the public PR-author activity snapshot, including merged and open PR counts, even before anyone opts into XP. It uses already-public GitHub logins and numeric account IDs from public PR metadata, excludes bots and deleted users, and does not infer identity across accounts. Closed-unmerged PRs do not count as completed contributions. It is an activity count, not an XP award, a quality score, or membership in the opt-in XP leaderboard.
 
 Run `python contributions/github_activity.py --refresh` to retrieve the paginated GitHub API records and regenerate the snapshot and README together. Include both in a reviewed PR. CI checks that the README matches the committed snapshot and automatically publishes fresh API-based activity in the Actions summary on push/PR. The live summary is read-only; it never pushes to main. The public README is explicitly a dated snapshot until the next reviewed refresh. 
+
+## README & Pages SVG widgets
+
+Four self-contained SVGs (overview and opt-in ranks, light/dark) are generated deterministically from the committed GitHub activity snapshot and accepted XP ledger. No external images, JavaScript, or paid service. The overview shows up to five PR authors; ranks shows up to ten opted-in contributors. Full tables remain accessible in README. To refresh:
+
+```sh
+python contributions/github_activity.py --refresh
+python contributions/calculate.py --write
+python -m contributions.generate_widgets --write
+python -m contributions.generate_widgets --check
+```
+
+Include generated assets with the reviewed PR. CI validates them and Pages build publishes copies; no auto-commit. Stats are snapshots, not a live README API. Do not expose private data in SVGs.

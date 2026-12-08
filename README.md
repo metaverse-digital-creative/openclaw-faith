@@ -10,6 +10,12 @@
 
 **[探索廟宇 · Explore temples](guides/README.md)**　·　**[加入貢獻 · Make a contribution](CONTRIBUTING.md)**　·　**[提出想法 · Share an idea](https://github.com/metaverse-digital-creative/openclaw-faith/issues/new)**
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="contributions/widgets/overview-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="contributions/widgets/overview-light.svg">
+  <img alt="Community overview: public GitHub activity and accepted XP" src="contributions/widgets/overview-light.svg" width="720">
+</picture>
+
 <!-- github-activity:start -->
 ### GitHub activity · 真實貢獻紀錄
 
@@ -23,6 +29,12 @@
 Public GitHub activity snapshot: 2026-12-08 UTC. PR counts are not XP, quality scores, or opt-in rank membership. [Source: GitHub pull requests](https://github.com/metaverse-digital-creative/openclaw-faith/pulls?q=is%3Apr).
 
 <!-- github-activity:end -->
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="contributions/widgets/rankings-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="contributions/widgets/rankings-light.svg">
+  <img alt="Optional community XP rankings" src="contributions/widgets/rankings-light.svg" width="720">
+</picture>
 
 <!-- contribution-stats:start -->
 ## Every contribution counts · 每一份貢獻都算數

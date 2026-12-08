@@ -9,6 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import faith
+from contributions.generate_widgets import generate as generate_widgets
 
 ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*_[a-z0-9]+(?:-[a-z0-9]+)*")
 HANDLE = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})")
@@ -113,6 +114,9 @@ def build(root):
             cards.append(f'<article class="card"><p class="eyebrow">{esc(v["region"])}</p><h3>{esc(v["name"])}</h3><p>到訪日期：{esc(v["visit_date"] or "待確認")}</p><p>已提供 {v["photos"]} 張照片・{v["videos"]} 部影片</p>{link}</article>')
         body=f'<p class="eyebrow">PERSONAL CULTURAL JOURNEYS</p><h1>{esc(p["name"])}</h1><p>文化走訪圖譜 · 個人貢獻紀錄</p><div class="stats"><div><strong>{len(places)}</strong>地點</div><div><strong>{sum(v["photos"] for v in places)}</strong>已提供照片</div><div><strong>{sum(v["videos"] for v in places)}</strong>已提供影片</div></div><h2>走訪地點</h2><div class="grid">{"".join(cards)}</div><h2>資料整理時間軸</h2><div class="timeline"><h3><time datetime="{esc(p["recorded_date"])}">{esc(p["recorded_date"])}</time></h3><p>整理文化走訪資料；此日期不是實際旅行日期。未知日期不推測，也不將未核實地點排序為行程。</p></div><p class="muted">素材連結待發布審查；此版本不展示原始影像、私人路線或未授權資料。素材數不是走訪次數。</p><p><a href="https://github.com/metaverse-digital-creative/openclaw-faith/tree/main/contributors/{esc(p["handle"])}">GitHub 貢獻者紀錄</a></p>'
         out[f'contributors/{p["handle"]}/index.html']=page(p["name"],body,"../../")
+    for name, content in generate_widgets(root).items():
+        out["widgets/" + name] = content
+    out["index.html"] = out["index.html"].replace("</main>", '<section aria-label="Community contribution statistics"><h2>Community contributions</h2><img src="widgets/overview-light.svg" alt="Public GitHub activity and accepted XP" style="max-width:100%;height:auto"><img src="widgets/rankings-light.svg" alt="Optional community XP rankings" style="max-width:100%;height:auto"></section></main>')
     return out
 
 

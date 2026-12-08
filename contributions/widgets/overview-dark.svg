@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="331" viewBox="0 0 720 331" role="img" aria-labelledby="title desc">
+<title id="title">Community overview</title><desc id="desc">2 public PR authors, 6 merged PRs, 1 open PRs, 0 accepted XP. Top five by merged PR count; full data in README.</desc>
+<style>text{font-family:system-ui,-apple-system,Segoe UI,sans-serif;fill:#eaf4ed}.muted{fill:#a8c2b4}.accent{fill:#7cd6ad}.panel{fill:#1d3029}.track{fill:#355045}</style>
+<rect x="1" y="1" width="718" height="329" rx="18" fill="#101c19" stroke="#355045"/>
+<text x="28" y="32" font-size="12" font-weight="700" text-anchor="start" class="accent">OPENCLAW-FAITH / COMMUNITY</text>
+<text x="28" y="68" font-size="29" font-weight="700" text-anchor="start" class="">Together, we grow.</text>
+<rect x="28" y="86" width="160" height="77" rx="10" class="panel"/>
+<text x="40" y="108" font-size="11" font-weight="600" text-anchor="start" class="muted">PR AUTHORS</text>
+<text x="40" y="147" font-size="29" font-weight="700" text-anchor="start" class="">2</text>
+<rect x="196" y="86" width="160" height="77" rx="10" class="panel"/>
+<text x="208" y="108" font-size="11" font-weight="600" text-anchor="start" class="muted">MERGED PRS</text>
+<text x="208" y="147" font-size="29" font-weight="700" text-anchor="start" class="">6</text>
+<rect x="364" y="86" width="160" height="77" rx="10" class="panel"/>
+<text x="376" y="108" font-size="11" font-weight="600" text-anchor="start" class="muted">OPEN PRS</text>
+<text x="376" y="147" font-size="29" font-weight="700" text-anchor="start" class="">1</text>
+<rect x="532" y="86" width="160" height="77" rx="10" class="panel"/>
+<text x="544" y="108" font-size="11" font-weight="600" text-anchor="start" class="muted">ACCEPTED XP</text>
+<text x="544" y="147" font-size="29" font-weight="700" text-anchor="start" class="">0</text>
+<text x="28" y="193" font-size="16" font-weight="650" text-anchor="start" class="">Merged PR activity</text>
+<text x="28" y="222" font-size="13" font-weight="400" text-anchor="start" class="">@CHAOWEICHIU</text>
+<rect x="270" y="210" width="340" height="10" rx="6" class="track"/>
+<rect x="270" y="210" width="340" height="10" rx="6" class="accent"/>
+<text x="682" y="222" font-size="14" font-weight="650" text-anchor="end" class="">5</text>
+<text x="28" y="253" font-size="13" font-weight="400" text-anchor="start" class="">@0xfreeoffical</text>
+<rect x="270" y="241" width="340" height="10" rx="6" class="track"/>
+<rect x="270" y="241" width="68" height="10" rx="6" class="accent"/>
+<text x="682" y="253" font-size="14" font-weight="650" text-anchor="end" class="">1</text>
+<text x="28" y="309" font-size="12" font-weight="400" text-anchor="start" class="muted">GitHub snapshot 2026-12-08 UTC • PR counts are not XP.</text>
+</svg>
