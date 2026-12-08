@@ -80,11 +80,13 @@ def calculate(events, policies):
 
 def render(stats):
     return (
-        f"{START}\n## Contribution points / 貢獻積分\n\n"
-        f"**{stats['points']} points** · {stats['outcomes']} credited outcomes · "
-        f"{stats['contributors']} opted-in contributors\n\n"
-        "Experimental recognition only; no monetary or redemption value. "
-        "See [contribution ledger and rules](contributions/README.md).\n"
+        f"{START}\n## Every contribution counts · 每一份貢獻都算數\n\n"
+        "| ✨ Contribution points | 🤝 Accepted outcomes | 🌱 Opted-in contributors |\n"
+        "| :---: | :---: | :---: |\n"
+        f"| **{stats['points']}** | **{stats['outcomes']}** | **{stats['contributors']}** |\n\n"
+        "An optional recognition experiment, not a ranking or a promise of rewards. "
+        "[How points work](contributions/README.md) · "
+        "[Help shape the experiment](https://github.com/metaverse-digital-creative/openclaw-faith/issues/7).\n"
         f"{END}"
     )
 

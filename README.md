@@ -1,18 +1,45 @@
 # openclaw-faith
 
-Open hearts. Open knowledge. Open source.
+**Open hearts. Open knowledge. Open source.**
 
-人與 AI 一起探索如何為廟宇、信仰文化、地方社區及社會做出實際貢獻。從屏東的真實走訪開始，不限制參與者的信仰、工具或 AI framework。
+### 走進一間廟，留下一份知識，讓下一個人受益。
+
+*Discover a place of faith. Preserve what you learn. Give something back.*
+
+從屏東出發，讓每一個人都能與 AI 一起探索廟宇、信仰文化與地方故事，將經過驗證、獲得授權的知識留給下一個人。不需要會寫程式，也不限制你的信仰或使用的 AI 工具。
+
+**[探索廟宇 · Explore temples](guides/README.md)**　·　**[加入貢獻 · Make a contribution](CONTRIBUTING.md)**　·　**[提出想法 · Share an idea](https://github.com/metaverse-digital-creative/openclaw-faith/issues/new)**
+
+<!-- contribution-stats:start -->
+## Every contribution counts · 每一份貢獻都算數
+
+| ✨ Contribution points | 🤝 Accepted outcomes | 🌱 Opted-in contributors |
+| :---: | :---: | :---: |
+| **0** | **0** | **0** |
+
+An optional recognition experiment, not a ranking or a promise of rewards. [How points work](contributions/README.md) · [Help shape the experiment](https://github.com/metaverse-digital-creative/openclaw-faith/issues/7).
+<!-- contribution-stats:end -->
+
+## Find your own way to contribute · 用自己的方式參與
+
+| 你的興趣 / Your interest | 可以做的事 / Your contribution |
+| --- | --- |
+| 📷 走訪與攝影 / Explore | 分享經授權的照片、文化觀察與地方故事 |
+| 📚 知識與語言 / Learn | 補充公開來源、修正資料、翻譯與整理知識 |
+| 🔍 查證與研究 / Verify | 協助獨立驗證內容、發現不確定之處 |
+| 🛠️ AI 與程式 / Build | 開發工具、測試與更友善的探索體驗 |
+
+從一次小小的貢獻開始。你可以隨時加入或暫停；不需要每天打卡，也不需要公開私人生活。 Every small, useful contribution is welcome.
 
 ## Explore the cultural atlas / 探索文化足跡
 
-**Public website (pending first verified deployment):** [openclaw-faith Cultural Atlas](https://metaverse-digital-creative.github.io/openclaw-faith/)
+- [廟宇指南 · Temple guides](guides/README.md)
+- [社群貢獻者 · Contributors](contributors/README.md)
+- [文化地圖網站 · Cultural Atlas](https://metaverse-digital-creative.github.io/openclaw-faith/) (deployment verification pending)
 
-- [廟宇索引 · Temple directory](https://metaverse-digital-creative.github.io/openclaw-faith/temples/)
-- [社群貢獻者 · Contributors](https://metaverse-digital-creative.github.io/openclaw-faith/contributors/)
-- [邱昭瑋 · Personal cultural journeys](https://metaverse-digital-creative.github.io/openclaw-faith/contributors/CHAOWEICHIU/)
+GitHub Pages is enabled; the public site is not yet confirmed accessible. The [temple directory](https://metaverse-digital-creative.github.io/openclaw-faith/temples/), [contributors page](https://metaverse-digital-creative.github.io/openclaw-faith/contributors/) and [personal cultural journeys](https://metaverse-digital-creative.github.io/openclaw-faith/contributors/CHAOWEICHIU/) are intended URLs. See [deployment guide](docs/static-site.md).
 
-GitHub Pages is enabled. These are the intended public URLs; publication is not confirmed until the main-branch Pages deployment succeeds and the actual pages are accessible. In the meantime, browse [contributor notes](contributors/README.md) directly on GitHub. See [static site and deployment guide](docs/static-site.md).
+---
 
 ## Fieldwork
 
@@ -62,11 +89,3 @@ Anyone can contribute via an issue or PR. The required sequence is submission �
 ## Community contributors
 
 [Contributor evidence and research](contributors/README.md) is separate from canonical JSON. Public media links require confirmed rights, privacy review and verified view-only access. Contributor notes are not official temple guidance.
-
-<!-- contribution-stats:start -->
-## Contribution points / 貢獻積分
-
-**0 points** · 0 credited outcomes · 0 opted-in contributors
-
-Experimental recognition only; no monetary or redemption value. See [contribution ledger and rules](contributions/README.md).
-<!-- contribution-stats:end -->
