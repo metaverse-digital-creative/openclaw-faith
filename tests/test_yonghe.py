@@ -15,7 +15,7 @@ class YongheContributionTests(unittest.TestCase):
         self.assertIsNone(flow["steps"][0]["hall_id"])
         self.assertNotIn(ident + "-shilun-dian", [s["hall_id"] for s in flow["steps"]])
         self.assertTrue(all(not s["incense_burner_ids"] for s in flow["steps"]))
-        self.assertTrue(all(s["translations"]["ja"]["status"] == "proposed" for s in flow["steps"]))
+        self.assertTrue(all(s["translations"]["instruction"]["ja"]["status"] == "proposed" for s in flow["steps"]))
 
     def test_yongyou_central_figure(self):
         data = faith.load()
