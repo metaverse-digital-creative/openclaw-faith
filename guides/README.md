@@ -4,6 +4,7 @@
 
 Generated research records; follow current temple notices.
 
+- 雍和宮 — [中文](china-beijing_yonghe-gong/README.md) · [English](china-beijing_yonghe-gong/README.en.md) · [日本語](china-beijing_yonghe-gong/README.ja.md)
 - 南海寺 — [中文](taiwan-pingdong_nanhai-si/README.md) · [English](taiwan-pingdong_nanhai-si/README.en.md) · [日本語](taiwan-pingdong_nanhai-si/README.ja.md)
 - 屏東慈鳳宮 — [中文](taiwan-pingdong_pingdong-cifeng-gong/README.md) · [English](taiwan-pingdong_pingdong-cifeng-gong/README.en.md) · [日本語](taiwan-pingdong_pingdong-cifeng-gong/README.ja.md)
 - 屏東都城隍廟 — [中文](taiwan-pingdong_pingdong-duchenghuang-miao/README.md) · [English](taiwan-pingdong_pingdong-duchenghuang-miao/README.en.md) · [日本語](taiwan-pingdong_pingdong-duchenghuang-miao/README.ja.md)

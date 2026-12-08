@@ -53,7 +53,7 @@ class GeographyTests(unittest.TestCase):
         self.assertEqual(rows[0]["id"], data["temples"][0]["id"])
         self.assertEqual(rows[0]["distance_km"], 0)
         self.assertEqual([r["distance_km"] for r in rows], sorted(r["distance_km"] for r in rows))
-        self.assertEqual(len(result["skipped_ids"]), 4)
+        self.assertEqual(set(result["skipped_ids"]), {t["id"] for t in data["temples"] if not t.get("geo") or t["geo"]["status"] == "rejected"})
         self.assertEqual(faith.nearby(data, geo["latitude"], geo["longitude"], 5)["results"], [])
 
     def test_radius_and_rejection(self):
