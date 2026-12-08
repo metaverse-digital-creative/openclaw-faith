@@ -1,0 +1,90 @@
+[
+  {
+    "id": "pt-cifeng",
+    "name": "屏東慈鳳宮",
+    "region": "屏東",
+    "research_topic": "媽祖信仰與地方歷史",
+    "status": "candidate",
+    "source": "initial community fieldwork plan; official details pending verification"
+  },
+  {
+    "id": "pt-yuhuang",
+    "name": "屏東玉皇宮",
+    "region": "屏東",
+    "research_topic": "天公信仰",
+    "status": "candidate",
+    "source": "initial community fieldwork plan; official details pending verification"
+  },
+  {
+    "id": "pt-chenghuang",
+    "name": "屏東都城隍廟",
+    "region": "屏東",
+    "research_topic": "地方守護與公益",
+    "status": "candidate",
+    "source": "initial community fieldwork plan; official details pending verification"
+  },
+  {
+    "id": "pt-shengdi",
+    "name": "屏東聖帝廟",
+    "region": "屏東",
+    "research_topic": "關公信仰",
+    "status": "candidate",
+    "source": "initial community fieldwork plan; official details pending verification"
+  },
+  {
+    "id": "pt-dongshan",
+    "name": "紫雲山東山寺",
+    "region": "屏東",
+    "research_topic": "佛教文化",
+    "status": "candidate",
+    "source": "initial community fieldwork plan; official details pending verification"
+  },
+  {
+    "id": "pt-confucius",
+    "name": "屏東孔廟",
+    "region": "屏東",
+    "research_topic": "儒家文化",
+    "status": "candidate",
+    "source": "initial community fieldwork plan; official details pending verification"
+  },
+  {
+    "id": "pt-nanhai",
+    "name": "南海寺",
+    "region": "屏東",
+    "research_topic": "寺院文化",
+    "status": "candidate",
+    "source": "initial community fieldwork plan; official details pending verification"
+  },
+  {
+    "id": "pt-xuanji",
+    "name": "屏邑玄濟宮",
+    "region": "屏東",
+    "research_topic": null,
+    "status": "candidate",
+    "source": "initial community fieldwork plan; official details pending verification"
+  },
+  {
+    "id": "pt-tianchao",
+    "name": "屏東天朝宮",
+    "region": "屏東",
+    "research_topic": null,
+    "status": "candidate",
+    "source": "initial community fieldwork plan; official details pending verification"
+  },
+  {
+    "id": "pt-jiawang",
+    "name": "屏東市嘉王宮",
+    "region": "屏東",
+    "research_topic": null,
+    "status": "candidate",
+    "source": "initial community fieldwork plan; official details pending verification"
+  },
+  {
+    "id": "pt-qiaosheng",
+    "name": "屏東巧聖殿",
+    "region": "屏東",
+    "research_topic": null,
+    "status": "candidate",
+    "source": "initial community fieldwork plan; official details pending verification"
+  }
+]

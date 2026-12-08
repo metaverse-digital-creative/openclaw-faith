@@ -11,3 +11,16 @@ The initial Pingtung fieldwork plan is proposed, not a record of completed visit
 ## Contribution
 
 Anyone can contribute a correction, field observation, authorized photo, translation, or code through an issue or pull request. Respect temple rules, consent, privacy and source rights. AI output is a proposal until reviewed by a human. Independent community initiative; no official OpenClaw affiliation is claimed.
+
+## Getting started
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 faith.py validate
+python3 faith.py report
+python3 faith.py inspect /path/to/photo.jpg
+```
+
+See [fieldwork workflow](docs/fieldwork.md), [data contract](docs/data-contract.md), and [contribution guidance](CONTRIBUTING.md). Python 3.11+; standard library only for validation. Optional Pillow extracts image format and dimensions; optional ffprobe extracts video duration and dimensions. No GPS, EXIF identity, private Drive URLs or raw images are exported. The media linking command does not upload a file or verify public accessibility.
+
+The first five visits are proposed dates, not confirmed attendance; remaining temples are candidates. No images or decoded observations exist yet.
