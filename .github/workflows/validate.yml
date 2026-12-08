@@ -25,3 +25,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python contributions/github_identity.py --event "$GITHUB_EVENT_PATH" --summary "$GITHUB_STEP_SUMMARY"
+      - name: Check public GitHub activity snapshot
+        run: python contributions/github_activity.py --check
+      - name: Live GitHub activity preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python contributions/github_activity.py --summary "$GITHUB_STEP_SUMMARY"

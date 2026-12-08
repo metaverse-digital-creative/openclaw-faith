@@ -10,6 +10,20 @@
 
 **[探索廟宇 · Explore temples](guides/README.md)**　·　**[加入貢獻 · Make a contribution](CONTRIBUTING.md)**　·　**[提出想法 · Share an idea](https://github.com/metaverse-digital-creative/openclaw-faith/issues/new)**
 
+<!-- github-activity:start -->
+### GitHub activity · 真實貢獻紀錄
+
+**2 PR authors · 6 merged PRs · 1 open PRs**
+
+| GitHub contributor | Merged PRs | Open PRs |
+| --- | ---: | ---: |
+| [@CHAOWEICHIU](https://github.com/CHAOWEICHIU) | 5 | 1 |
+| [@0xfreeoffical](https://github.com/0xfreeoffical) | 1 | 0 |
+
+Public GitHub activity snapshot: 2026-12-08 UTC. PR counts are not XP, quality scores, or opt-in rank membership. [Source: GitHub pull requests](https://github.com/metaverse-digital-creative/openclaw-faith/pulls?q=is%3Apr).
+
+<!-- github-activity:end -->
+
 <!-- contribution-stats:start -->
 ## Every contribution counts · 每一份貢獻都算數
 
