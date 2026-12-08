@@ -4,6 +4,7 @@ on:
   pull_request:
 permissions:
   contents: read
+  pull-requests: read
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -20,3 +21,7 @@ jobs:
         run: python scripts/generate_guides.py --check
       - name: Preview contribution points and ranks
         run: python contributions/calculate.py --check --summary "$GITHUB_STEP_SUMMARY"
+      - name: Verify GitHub contribution identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python contributions/github_identity.py --event "$GITHUB_EVENT_PATH" --summary "$GITHUB_STEP_SUMMARY"

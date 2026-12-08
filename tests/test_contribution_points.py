@@ -7,7 +7,7 @@ POLICY = {"0.1": {"categories": {"correction": [5, 5], "tooling": [30, 50]}}}
 
 def award(**overrides):
     event = {"id": "award-one", "type": "award", "pr": 123, "outcome": "test-fixture",
-             "alias": "example-user", "opt_in": True, "policy": "0.1",
+             "alias": "example-user", "github_user_id": 101, "opt_in": True, "policy": "0.1",
              "category": "correction", "points": 5, "reviewer": "example-reviewer",
              "review_ref": "https://github.com/metaverse-digital-creative/openclaw-faith/pull/123#issuecomment-123",
              "reason": "verified-correction"}
@@ -78,8 +78,8 @@ class ContributionTests(unittest.TestCase):
     def test_rank_opt_in_and_ties(self):
         policy = {"tiers": [{"minimum": 0, "label": "Seed"},
                             {"minimum": 10, "label": "Explorer"}]}
-        events = [award(), award(id="two", outcome="two", alias="other-user"),
-                  award(id="three", outcome="three", alias="hidden-user")]
+        events = [award(), award(id="two", outcome="two", alias="other-user", github_user_id=102),
+                  award(id="three", outcome="three", alias="hidden-user", github_user_id=103)]
         rows = calculate(events, POLICY, ["other-user", "example-user"], policy)["ranks"]
         self.assertEqual([(r["rank"], r["alias"], r["level"]) for r in rows],
                          [(1, "example-user", "Seed"), (1, "other-user", "Seed")])

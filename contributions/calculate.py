@@ -12,7 +12,7 @@ HANDLE = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?")
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 REVIEW = re.compile(r"https://github\.com/metaverse-digital-creative/openclaw-faith/pull/[1-9][0-9]*#(?:issuecomment-|pullrequestreview-)[1-9][0-9]*")
 AWARD = {"id", "type", "pr", "outcome", "alias", "opt_in", "policy",
-         "category", "points", "reviewer", "review_ref", "reason"}
+         "category", "points", "reviewer", "review_ref", "reason", "github_user_id"}
 REVERSAL = {"id", "type", "target", "reviewer", "review_ref", "reason"}
 
 
@@ -31,6 +31,8 @@ def calculate(events, policies, rank_opt_ins=None, rank_policy=None):
     seen = set()
     reversed_ids = set()
     outcomes = set()
+    ids_by_alias = {}
+    aliases_by_id = {}
     for event in events:
         require(isinstance(event, dict), "invalid event")
         kind = event.get("type")
@@ -56,6 +58,13 @@ def calculate(events, policies, rank_opt_ins=None, rank_policy=None):
         require(identifier(event["alias"], HANDLE) and event["opt_in"] is True,
                 "public attribution requires explicit opt-in")
         require(event["reviewer"].casefold() != event["alias"].casefold(), "self-review")
+        uid = event["github_user_id"]
+        alias = event["alias"].casefold()
+        require(type(uid) is int and uid > 0, "invalid GitHub user id")
+        require(ids_by_alias.get(alias, uid) == uid, "alias assigned to different GitHub user ids")
+        require(aliases_by_id.get(uid, alias) == alias, "GitHub username change requires reviewed migration")
+        ids_by_alias[alias] = uid
+        aliases_by_id[uid] = alias
         require(type(event["pr"]) is int and event["pr"] > 0, "invalid PR")
         require(identifier(event["outcome"], SLUG), "invalid outcome")
         key = (event["pr"], event["outcome"])

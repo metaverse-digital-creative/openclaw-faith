@@ -38,7 +38,7 @@ Optional public recognition of accepted contributions, not a measure of personal
 | 🔍 查證與研究 / Verify | 協助獨立驗證內容、發現不確定之處 |
 | 🛠️ AI 與程式 / Build | 開發工具、測試與更友善的探索體驗 |
 
-從一次小小的貢獻開始。你可以隨時加入或暫停；不需要每天打卡，也不需要公開私人生活。 Every small, useful contribution is welcome.
+從一次小小的貢獻開始。你可以隨時加入或暫停；不需要每天打卡，也不需要公開私人生活。 Every small, useful contribution is welcome. Your GitHub @username is your contributor identity; no additional registration is required.
 
 ## Explore the cultural atlas / 探索文化足跡
 
