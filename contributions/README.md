@@ -1,0 +1,24 @@
+# Contribution points pilot / 貢獻積分實驗
+
+See [Issue #7](https://github.com/metaverse-digital-creative/openclaw-faith/issues/7). Start at zero; learn from actual accepted contributions. This is an optional recognition experiment, not a currency, ranking or promise of rewards.
+
+- `ledger.json`: append-only accepted awards and explicit reversals. No inferred or retroactive attribution.
+- `policies/v0.1.json`: initial point ranges. Preserve old policies when rules evolve; new versions require a reviewed code change.
+- `calculate.py`: deterministic offline calculator and root README generator.
+
+From repository root:
+
+```sh
+python contributions/calculate.py
+python contributions/calculate.py --write
+python contributions/calculate.py --check
+python -m unittest discover -s tests -v
+```
+
+## Updating the ledger
+
+A maintainer-reviewed award records a unique event ID, original merged PR number, stable outcome slug, explicitly opted-in public alias, policy version, category, points, independent reviewer's public handle, public review comment URL and public-safe reason code. The review comment must substantiate the actual accepted outcome, consent, reviewer independence, and point choice. Do not include sensitive details. The same PR and outcome may not be credited twice while active. Reversals reference a prior award ID and require a reviewed reason; the original event remains in history. A corrected award may follow a reversal.
+
+The calculator validates structure, not whether a PR actually merged, consent was genuine, or reviewer independence is real. Human review remains mandatory; an award PR must include evidence and must not credit itself before acceptance. No score for donations, religion, private data, sheer output volume or inactivity. Use no scoring or public attribution without consent; withdrawal may require additional Git history privacy remediation. No private data belongs anywhere in this public repo.
+
+A ledger update PR must include regenerated root README stats; existing CI runs the freshness test. CI is read-only and never auto-commits or auto-awards. Only after maintainer approval and merge will the main README change. There is no individual public leaderboard. Review the pilot after ten accepted opted-in outcomes.

@@ -62,3 +62,11 @@ Anyone can contribute via an issue or PR. The required sequence is submission �
 ## Community contributors
 
 [Contributor evidence and research](contributors/README.md) is separate from canonical JSON. Public media links require confirmed rights, privacy review and verified view-only access. Contributor notes are not official temple guidance.
+
+<!-- contribution-stats:start -->
+## Contribution points / 貢獻積分
+
+**0 points** · 0 credited outcomes · 0 opted-in contributors
+
+Experimental recognition only; no monetary or redemption value. See [contribution ledger and rules](contributions/README.md).
+<!-- contribution-stats:end -->
