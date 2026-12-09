@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VNP v0.1 synthetic revision history",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/revision"
+  },
+  "$defs": {
+    "token": {
+      "type": "string",
+      "pattern": "^synthetic-[a-z0-9-]{1,80}$"
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shape",
+        "radius_bottom_cm",
+        "radius_top_cm",
+        "height_cm"
+      ],
+      "properties": {
+        "shape": {
+          "enum": [
+            "cylinder",
+            "frustum"
+          ]
+        },
+        "radius_bottom_cm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "radius_top_cm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height_cm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "nutrients": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "energy_kcal",
+        "protein_g",
+        "fat_g",
+        "carbohydrate_g",
+        "sodium_mg"
+      ],
+      "properties": {
+        "energy_kcal": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "protein_g": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fat_g": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "carbohydrate_g": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sodium_mg": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "geometry",
+        "density_g_ml",
+        "servings",
+        "leftover_fraction",
+        "per_100g"
+      ],
+      "properties": {
+        "geometry": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/geometry"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "density_g_ml": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "servings": {
+          "type": "number",
+          "minimum": 0
+        },
+        "leftover_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "per_100g": {
+          "$ref": "#/$defs/nutrients"
+        }
+      }
+    },
+    "portion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "portion_id",
+        "food_profile_id",
+        "tableware_profile_id",
+        "food_state",
+        "reference_version",
+        "geometry_basis",
+        "intake_basis",
+        "scenarios"
+      ],
+      "properties": {
+        "portion_id": {
+          "$ref": "#/$defs/token"
+        },
+        "food_profile_id": {
+          "$ref": "#/$defs/token"
+        },
+        "tableware_profile_id": {
+          "$ref": "#/$defs/token"
+        },
+        "food_state": {
+          "enum": [
+            "raw",
+            "cooked",
+            "ready_to_drink"
+          ]
+        },
+        "reference_version": {
+          "$ref": "#/$defs/token"
+        },
+        "geometry_basis": {
+          "enum": [
+            "assumed",
+            "reference"
+          ]
+        },
+        "intake_basis": {
+          "enum": [
+            "assumed",
+            "self_reported"
+          ]
+        },
+        "scenarios": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "lower",
+            "point",
+            "upper"
+          ],
+          "properties": {
+            "lower": {
+              "$ref": "#/$defs/scenario"
+            },
+            "point": {
+              "$ref": "#/$defs/scenario"
+            },
+            "upper": {
+              "$ref": "#/$defs/scenario"
+            }
+          }
+        }
+      }
+    },
+    "revision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "observation_id",
+        "revision_id",
+        "supersedes",
+        "reason",
+        "evidence_ids",
+        "portions"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "observation_id": {
+          "$ref": "#/$defs/token"
+        },
+        "revision_id": {
+          "$ref": "#/$defs/token"
+        },
+        "supersedes": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/token"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "$ref": "#/$defs/token"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/token"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "portions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/portion"
+          },
+          "minItems": 1
+        }
+      }
+    }
+  }
+}
