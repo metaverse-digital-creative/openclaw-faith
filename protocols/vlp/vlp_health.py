@@ -10,23 +10,25 @@ import math
 import os
 from pathlib import Path
 import tempfile
-import xml.etree.ElementTree as ET
+from xml.parsers import expat
+import re
 import zipfile
 from collections import Counter
 from contextlib import contextmanager
 
 # Exact HealthKit types and accepted unit conversions to canonical units.
+# HealthKit percent values are fractions in [0, 1]; canonical % is [0, 100].
 # Only quantities for which observation-level summary is meaningful here.
 METRICS = {
     'Height': ('body.height', 'cm', {'cm': 1, 'm': 100, 'in': 2.54}),
     'BodyMass': ('body.weight', 'kg', {'kg': 1, 'g': .001, 'lb': .45359237}),
     'BodyMassIndex': ('body.bmi', 'kg/m2', {'count': 1, 'kg/m2': 1}),
-    'BodyFatPercentage': ('body.fat_percentage', '%', {'%': 1}),
+    'BodyFatPercentage': ('body.fat_percentage', '%', {'%': 100}),
     'WaistCircumference': ('body.waist', 'cm', {'cm': 1, 'm': 100, 'in': 2.54}),
     'HeartRate': ('heart.rate', 'count/min', {'count/min': 1}),
     'RestingHeartRate': ('heart.resting_rate', 'count/min', {'count/min': 1}),
     'HeartRateVariabilitySDNN': ('heart.hrv.sdnn', 'ms', {'ms': 1, 's': 1000}),
-    'OxygenSaturation': ('blood.oxygen_saturation', '%', {'%': 1}),
+    'OxygenSaturation': ('blood.oxygen_saturation', '%', {'%': 100}),
     'RespiratoryRate': ('respiratory.rate', 'count/min', {'count/min': 1}),
 }
 PREFIX = 'HKQuantityTypeIdentifier'
@@ -64,41 +66,53 @@ class Stats:
 def process(path):
     groups = {}
     counts = Counter()
+    depth = 0
+    date_pattern = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2} [+-][0-9]{4}")
+    def start(tag, a):
+        nonlocal depth
+        depth += 1
+        if depth == 1 and tag != 'HealthData':
+            raise ValueError('Expected Apple Health HealthData root')
+        if depth != 2 or tag != 'Record':
+            return
+        counts['records_seen'] += 1
+        t = a.get('type', '')
+        spec = METRICS.get(t[len(PREFIX):]) if t.startswith(PREFIX) else None
+        if spec is None:
+            counts['excluded_type'] += 1
+            return
+        metric, unit, factors = spec
+        try:
+            x = float(a['value']) * factors[a['unit']]
+            date = a['startDate']
+            if not date_pattern.fullmatch(date):
+                raise ValueError('invalid date format')
+            dt.datetime.fromisoformat(date)
+            if not math.isfinite(x) or x < 0 or (unit == '%' and x > 100) or x > 1e8:
+                raise ValueError('invalid numeric value')
+        except (ValueError, KeyError, OverflowError):
+            counts['rejected_value_unit_or_date'] += 1
+            return
+        key = (metric, unit, date[:7])
+        stats = groups.get(key)
+        if stats is None:
+            stats = groups[key] = Stats()
+        stats.add(x)
+        counts['accepted_records'] += 1
+    def end(tag):
+        nonlocal depth
+        depth -= 1
+    parser = expat.ParserCreate()
+    parser.StartElementHandler = start
+    parser.EndElementHandler = end
+    # Refuse external entity resolution; Apple exports have an internal DTD.
+    parser.ExternalEntityRefHandler = lambda *args: 0
     with open_export(path) as f:
-        stack = []
-        for event, elem in ET.iterparse(f, events=('start', 'end')):
-            if event == 'start':
-                stack.append(elem)
-                if len(stack) == 1 and elem.tag != 'HealthData':
-                    raise ValueError('Expected Apple Health HealthData root')
-                continue
-            if len(stack) == 2 and elem.tag == 'Record':
-                counts['records_seen'] += 1
-                a = elem.attrib
-                t = a.get('type', '')
-                spec = METRICS.get(t[len(PREFIX):]) if t.startswith(PREFIX) else None
-                if spec is None:
-                    counts['excluded_type'] += 1
-                else:
-                    metric, unit, factors = spec
-                    try:
-                        x = float(a['value']) * factors[a['unit']]
-                        date = dt.datetime.strptime(a['startDate'], '%Y-%m-%d %H:%M:%S %z')
-                        if not math.isfinite(x) or x < 0 or (unit == '%' and x > 100) or x > 1e8:
-                            raise ValueError('invalid numeric value')
-                    except (ValueError, KeyError, OverflowError):
-                        counts['rejected_value_unit_or_date'] += 1
-                    else:
-                        period = date.strftime('%Y-%m') # recorded local calendar, no timezone output
-                        groups.setdefault((metric, unit, period), Stats()).add(x)
-                        counts['accepted_records'] += 1
-            # Drop each completed element from its parent, including route and metadata elements.
-            stack.pop()
-            if stack:
-                stack[-1].remove(elem)
-            elem.clear()
+        while chunk := f.read(1024 * 1024):
+            parser.Parse(chunk, False)
+        parser.Parse(b'', True)
     summaries = [dict(metric_id=m, unit=u, month=p, **s.result()) for (m,u,p),s in sorted(groups.items())]
-    return {'schema_version':'vlp.monthly.sample-summary/0.1',
+    return {'schema_version':'vlp.monthly.sample-summary/0.2',
             'method':'apple_health_export_record_samples_unweighted',
             'period_basis':'recorded_local_calendar_month',
             'comparison_status':'unvalidated_source_protocol',

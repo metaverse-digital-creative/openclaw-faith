@@ -19,6 +19,11 @@ class Test(unittest.TestCase):
         p=Path(self.tmp.name)/'export.zip'
         with zipfile.ZipFile(p,'w') as z: z.writestr('apple_health_export/export.xml',XML); z.writestr('workout-routes/secret.gpx','SECRET')
         self.assertEqual(process(p),process(self.p))
+    def test_healthkit_percent_fractions(self):
+        self.p.write_text('<HealthData><Record type="HKQuantityTypeIdentifierBodyFatPercentage" unit="%" value="0.27" startDate="2026-12-01 00:00:00 +0800"/><Record type="HKQuantityTypeIdentifierOxygenSaturation" unit="%" value="0.95" startDate="2026-12-01 00:00:00 +0800"/><Record type="HKQuantityTypeIdentifierOxygenSaturation" unit="%" value="95" startDate="2026-12-01 00:00:00 +0800"/></HealthData>')
+        data, counts = process(self.p)
+        self.assertEqual({r['metric_id']: r['mean'] for r in data['summaries']}, {'body.fat_percentage': 27, 'blood.oxygen_saturation': 95})
+        self.assertEqual(counts['rejected_value_unit_or_date'], 1)
     def test_bad_xml(self):
         self.p.write_text('<HealthData><Record>'); self.assertRaises(Exception,process,self.p)
     def test_ambiguous_zip(self):
