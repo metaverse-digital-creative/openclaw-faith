@@ -1,0 +1,158 @@
+[
+  {
+    "schema_version": "0.1.0",
+    "observation_id": "synthetic-meal-1",
+    "revision_id": "synthetic-rev-1",
+    "supersedes": null,
+    "reason": "synthetic-initial",
+    "evidence_ids": [
+      "synthetic-view-1",
+      "synthetic-view-2"
+    ],
+    "portions": [
+      {
+        "portion_id": "synthetic-drink-1",
+        "food_profile_id": "synthetic-drink-profile",
+        "tableware_profile_id": "synthetic-cup-profile",
+        "food_state": "ready_to_drink",
+        "reference_version": "synthetic-reference-v1",
+        "geometry_basis": "assumed",
+        "intake_basis": "self_reported",
+        "scenarios": {
+          "lower": {
+            "geometry": {
+              "shape": "cylinder",
+              "radius_bottom_cm": 4,
+              "radius_top_cm": 4,
+              "height_cm": 3
+            },
+            "density_g_ml": 1,
+            "servings": 2.5,
+            "leftover_fraction": 0.2,
+            "per_100g": {
+              "energy_kcal": 40,
+              "protein_g": 3,
+              "fat_g": 2,
+              "carbohydrate_g": 2,
+              "sodium_mg": 20
+            }
+          },
+          "point": {
+            "geometry": {
+              "shape": "cylinder",
+              "radius_bottom_cm": 4,
+              "radius_top_cm": 4,
+              "height_cm": 4
+            },
+            "density_g_ml": 1,
+            "servings": 2.5,
+            "leftover_fraction": 0.2,
+            "per_100g": {
+              "energy_kcal": 40,
+              "protein_g": 3,
+              "fat_g": 2,
+              "carbohydrate_g": 2,
+              "sodium_mg": 20
+            }
+          },
+          "upper": {
+            "geometry": {
+              "shape": "cylinder",
+              "radius_bottom_cm": 4,
+              "radius_top_cm": 4,
+              "height_cm": 5
+            },
+            "density_g_ml": 1,
+            "servings": 2.5,
+            "leftover_fraction": 0.2,
+            "per_100g": {
+              "energy_kcal": 40,
+              "protein_g": 3,
+              "fat_g": 2,
+              "carbohydrate_g": 2,
+              "sodium_mg": 20
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "schema_version": "0.1.0",
+    "observation_id": "synthetic-meal-1",
+    "revision_id": "synthetic-rev-2",
+    "supersedes": "synthetic-rev-1",
+    "reason": "synthetic-reference-correction",
+    "evidence_ids": [
+      "synthetic-view-1",
+      "synthetic-view-2"
+    ],
+    "portions": [
+      {
+        "portion_id": "synthetic-drink-1",
+        "food_profile_id": "synthetic-drink-profile",
+        "tableware_profile_id": "synthetic-cup-profile",
+        "food_state": "ready_to_drink",
+        "reference_version": "synthetic-reference-v1",
+        "geometry_basis": "reference",
+        "intake_basis": "self_reported",
+        "scenarios": {
+          "lower": {
+            "geometry": {
+              "shape": "cylinder",
+              "radius_bottom_cm": 4,
+              "radius_top_cm": 4,
+              "height_cm": 3
+            },
+            "density_g_ml": 1,
+            "servings": 2.5,
+            "leftover_fraction": 0.2,
+            "per_100g": {
+              "energy_kcal": 40,
+              "protein_g": 3,
+              "fat_g": 2,
+              "carbohydrate_g": 2,
+              "sodium_mg": 20
+            }
+          },
+          "point": {
+            "geometry": {
+              "shape": "cylinder",
+              "radius_bottom_cm": 4,
+              "radius_top_cm": 4,
+              "height_cm": 3.5
+            },
+            "density_g_ml": 1,
+            "servings": 2.5,
+            "leftover_fraction": 0.2,
+            "per_100g": {
+              "energy_kcal": 40,
+              "protein_g": 3,
+              "fat_g": 2,
+              "carbohydrate_g": 2,
+              "sodium_mg": 20
+            }
+          },
+          "upper": {
+            "geometry": {
+              "shape": "cylinder",
+              "radius_bottom_cm": 4,
+              "radius_top_cm": 4,
+              "height_cm": 4
+            },
+            "density_g_ml": 1,
+            "servings": 2.5,
+            "leftover_fraction": 0.2,
+            "per_100g": {
+              "energy_kcal": 40,
+              "protein_g": 3,
+              "fat_g": 2,
+              "carbohydrate_g": 2,
+              "sodium_mg": 20
+            }
+          }
+        }
+      }
+    ]
+  }
+]
