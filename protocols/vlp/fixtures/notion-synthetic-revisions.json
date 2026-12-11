@@ -1,0 +1,59 @@
+{
+  "fixture_kind": "synthetic_only",
+  "releases": [
+    {
+      "release_id": "vlp07-synthetic-r001",
+      "record_id": "vlp07-synthetic-weight-20000101",
+      "revision": 1,
+      "row": {
+        "date": "2000-01-01",
+        "metric": "synthetic.weight",
+        "unit": "kg",
+        "sample_count": 1,
+        "min": "70.125",
+        "max": "70.125",
+        "mean": "70.125",
+        "sample_sum": "70.125"
+      },
+      "row_sha256": "39b6a67c816e6bff246003d563e07b9b301c8b30800995cc0b1bc867172db321",
+      "previous_row_sha256": null,
+      "manifest": {
+        "schema": "justwaynebeing.health.daily.v1",
+        "files": {
+          "daily.jsonl": "39b6a67c816e6bff246003d563e07b9b301c8b30800995cc0b1bc867172db321"
+        },
+        "row_count": 1,
+        "previous_manifest_sha256": null,
+        "revision_reason": "initial"
+      },
+      "manifest_sha256": "ad69a15a8930054222c5c32540579ae9f24cac5933af43baae3b1fa31c5ff3e9"
+    },
+    {
+      "release_id": "vlp07-synthetic-r002",
+      "record_id": "vlp07-synthetic-weight-20000101",
+      "revision": 2,
+      "row": {
+        "date": "2000-01-01",
+        "metric": "synthetic.weight",
+        "unit": "kg",
+        "sample_count": 1,
+        "min": "70.25",
+        "max": "70.25",
+        "mean": "70.25",
+        "sample_sum": "70.25"
+      },
+      "row_sha256": "8c918818278a2e8e5d51d235eb7eb3d6d90815c62594c45a6fb13c700103b991",
+      "previous_row_sha256": "39b6a67c816e6bff246003d563e07b9b301c8b30800995cc0b1bc867172db321",
+      "manifest": {
+        "schema": "justwaynebeing.health.daily.v1",
+        "files": {
+          "daily.jsonl": "8c918818278a2e8e5d51d235eb7eb3d6d90815c62594c45a6fb13c700103b991"
+        },
+        "row_count": 1,
+        "previous_manifest_sha256": "ad69a15a8930054222c5c32540579ae9f24cac5933af43baae3b1fa31c5ff3e9",
+        "revision_reason": "correction"
+      },
+      "manifest_sha256": "0d94886edb85852ff75ccacc8d6d878f5a4d6267c7c467a225f537b2c7b7d9ec"
+    }
+  ]
+}
