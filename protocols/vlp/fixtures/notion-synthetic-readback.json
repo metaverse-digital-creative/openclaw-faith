@@ -1,0 +1,42 @@
+[
+  {
+    "Value": 70.125,
+    "Metric": "synthetic.weight",
+    "Unit": "kg",
+    "Privacy": "Synthetic only",
+    "Mean (exact)": "70.125",
+    "Sample count": 1,
+    "Max (exact)": "70.125",
+    "SHA-256": "39b6a67c816e6bff246003d563e07b9b301c8b30800995cc0b1bc867172db321",
+    "date:Date:start": "2000-01-01",
+    "date:Date:is_datetime": 0,
+    "Record ID": "vlp07-synthetic-weight-20000101",
+    "Release ID": "vlp07-synthetic-r001",
+    "Evidence type": "Synthetic",
+    "Revision": 1,
+    "Previous SHA-256": "",
+    "Min (exact)": "70.125",
+    "Sample sum (exact)": "70.125",
+    "Manifest SHA-256": "ad69a15a8930054222c5c32540579ae9f24cac5933af43baae3b1fa31c5ff3e9"
+  },
+  {
+    "Value": 70.25,
+    "Metric": "synthetic.weight",
+    "Unit": "kg",
+    "Privacy": "Synthetic only",
+    "Mean (exact)": "70.25",
+    "Sample count": 1,
+    "Max (exact)": "70.25",
+    "SHA-256": "8c918818278a2e8e5d51d235eb7eb3d6d90815c62594c45a6fb13c700103b991",
+    "date:Date:start": "2000-01-01",
+    "date:Date:is_datetime": 0,
+    "Record ID": "vlp07-synthetic-weight-20000101",
+    "Release ID": "vlp07-synthetic-r002",
+    "Evidence type": "Synthetic",
+    "Revision": 2,
+    "Previous SHA-256": "39b6a67c816e6bff246003d563e07b9b301c8b30800995cc0b1bc867172db321",
+    "Min (exact)": "70.25",
+    "Sample sum (exact)": "70.25",
+    "Manifest SHA-256": "0d94886edb85852ff75ccacc8d6d878f5a4d6267c7c467a225f537b2c7b7d9ec"
+  }
+]
