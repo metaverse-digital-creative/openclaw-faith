@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'protocols/vlp/*release_audit.py'
+      - 'protocols/vlp/vlp_notion_projection.py'
+      - 'protocols/vlp/fixtures/notion-synthetic-*.json'
       - '.github/workflows/vlp-release-audit.yml'
   workflow_dispatch:
 permissions:
@@ -13,4 +15,4 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - run: python3 -m unittest discover -s protocols/vlp -p test_vlp_release_audit.py -v
+      - run: python3 -m unittest discover -s protocols/vlp -p 'test*release_audit.py' -v
